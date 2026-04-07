@@ -1,0 +1,34 @@
+{
+  "result_number": 6,
+  "query": "electrician services",
+  "title": "Electrical Services",
+  "gemma": {
+    "result_number": 6,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "Electrical Services",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "This result directly matches the keyword 'electrician services'. The title is a precise term an electrician would be searching for, indicating immediate relevance to the persona's needs for service opportunities or related work. The lack of a description doesn't detract from the high relevancy due to the explicit title.",
+    "evaluation_time_sec": 9.82,
+    "model_used": "gemma3:4b"
+  },
+  "llama3": {
+    "result_number": 6,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "Electrical Services",
+    "relevancy": "Low",
+    "rating": 3,
+    "rating_str": "3",
+    "reason": null,
+    "evaluation_time_sec": 206.25,
+    "model_used": "llama3"
+  },
+  "final_relevancy": "High",
+  "final_rating": 9,
+  "final_reason": "The title 'Electrical Services' directly matches the keyword 'electrician services'. This precise term is relevant to an electrician searching for service opportunities or related work, making it a highly specific and best match. The lack of a description doesn't detract from the high relevancy due to the explicit title.",
+  "evaluation_time_sec": 31.74,
+  "model_used": "mistral:7b"
+}

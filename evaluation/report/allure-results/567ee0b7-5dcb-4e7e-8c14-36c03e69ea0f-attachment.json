@@ -1,0 +1,12 @@
+{
+  "result_number": 10,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "On-Call Electrician Services",
+  "relevancy": "High",
+  "rating": 9,
+  "rating_str": "9",
+  "reason": "This result directly addresses the keyword 'electrician services' by presenting a request for proposals (RFP) for on-call electrician services. The description clearly outlines the scope of work and the organization seeking these services, making it a highly relevant match for an electrician's search.",
+  "evaluation_time_sec": 22.44,
+  "model_used": "gemma3:4b"
+}

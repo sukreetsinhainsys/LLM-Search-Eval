@@ -1,0 +1,12 @@
+{
+  "result_number": 12,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "Z--AK-BETHEL Yukon Delta NWR Quarters Electrician",
+  "relevancy": "Medium",
+  "rating": 5,
+  "rating_str": "5",
+  "reason": "The title is somewhat relevant, as it mentions electrician. However, the description lacks any useful information, making it difficult to determine the service's focus or expertise. While it may be a legitimate electrical service provider, the lack of detail in the description and the generic title bring down the overall rating.",
+  "evaluation_time_sec": 24.66,
+  "model_used": "llama3"
+}

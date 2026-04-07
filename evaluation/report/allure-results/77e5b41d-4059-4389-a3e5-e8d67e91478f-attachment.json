@@ -1,0 +1,34 @@
+{
+  "result_number": 7,
+  "query": "electrician services",
+  "title": "Electrical Services",
+  "gemma": {
+    "result_number": 7,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "Electrical Services",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "This result directly matches the keyword 'electrician services' by explicitly listing various electrical services including installation, maintenance, and repairs. The description further emphasizes relevant aspects like high voltage systems and coordination with utilities, aligning perfectly with an electrician's service focus. It's a highly specific and complete match.",
+    "evaluation_time_sec": 11.61,
+    "model_used": "gemma3:4b"
+  },
+  "llama3": {
+    "result_number": 7,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "Electrical Services",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "The title is highly specific to the keyword 'electrician services' and accurately reflects the content of the description. The description provides detailed information about the electrical services required, including high voltage installation, maintenance, repairs, upgrades, diagnostic services, and coordination with local power utility TECO. This result is extremely useful for the persona as it directly addresses their needs and expertise.",
+    "evaluation_time_sec": 25.42,
+    "model_used": "llama3"
+  },
+  "final_relevancy": "Low",
+  "final_rating": 3,
+  "final_reason": "Fallback due to parsing/model error",
+  "evaluation_time_sec": 54.36,
+  "model_used": "mistral:7b"
+}

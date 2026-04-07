@@ -1,0 +1,12 @@
+{
+  "result_number": 1,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "On Call Electrician",
+  "relevancy": "High",
+  "rating": 9,
+  "rating_str": "9",
+  "reason": "This result directly addresses the keyword 'electrician services' by presenting a Request for Proposal (RFP) specifically seeking 'On Call Electrician Services.' The inclusion of 'DCAM certified' further aligns with the professional requirements of an electrician, making it a highly relevant match for the persona's search.",
+  "evaluation_time_sec": 21.56,
+  "model_used": "gemma3:4b"
+}

@@ -1,0 +1,12 @@
+{
+  "result_number": 8,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "Electrical Services",
+  "relevancy": "High",
+  "rating": 10,
+  "rating_str": "10",
+  "reason": "This result directly matches the keyword 'electrician services' by explicitly stating 'electrical services' and detailing an RFP for qualified electrical contractors. The context of a Request for Proposal (RFP) for housing portfolio services further solidifies its relevance to an electrician seeking service opportunities within the electrical domain.",
+  "evaluation_time_sec": 11.11,
+  "model_used": "gemma3:4b"
+}

@@ -1,0 +1,6 @@
+ {
+  "result_number": "Gemma",
+  "final_relevancy": "High",
+  "final_rating": "9",
+  "final_reason": "The title 'Electrical Services' directly matches the keyword 'electrician services'. This precise term is relevant to an electrician searching for service opportunities or related work, making it a highly specific and best match. The lack of a description doesn't detract from the high relevancy due to the explicit title."
+}

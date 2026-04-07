@@ -1,0 +1,4 @@
+{"terminal.integrated.env.windows": {
+  "PATH": "C:\\Users\\SukreetSinha\\AppData\\Local\\Programs\\Ollama;${env:PATH}"
+}
+}

@@ -1,0 +1,12 @@
+{
+  "result_number": 7,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "Electrical Services",
+  "relevancy": "High",
+  "rating": 9,
+  "rating_str": "9",
+  "reason": "This result directly matches the keyword 'electrician services' by explicitly listing various electrical services including installation, maintenance, and repairs. The description further emphasizes relevant aspects like high voltage systems and coordination with utilities, aligning perfectly with an electrician's service focus. It's a highly specific and complete match.",
+  "evaluation_time_sec": 11.61,
+  "model_used": "gemma3:4b"
+}

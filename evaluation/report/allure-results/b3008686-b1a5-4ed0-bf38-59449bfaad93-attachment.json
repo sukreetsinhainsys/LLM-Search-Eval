@@ -1,0 +1,34 @@
+{
+  "result_number": 2,
+  "query": "electrician services",
+  "title": "On Call Electrician",
+  "gemma": {
+    "result_number": 2,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "On Call Electrician",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "This result directly addresses the keyword 'electrician services' by presenting a solicitation for an on-call electrician position with specific details regarding services and associated contracts. It aligns perfectly with the persona's search for relevant electrical work opportunities.",
+    "evaluation_time_sec": 13.85,
+    "model_used": "gemma3:4b"
+  },
+  "llama3": {
+    "result_number": 2,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "On Call Electrician",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "The title is highly specific, matching the keyword 'electrician services' perfectly. The description provides detailed specifications and wage details for electricians, making it extremely useful for the persona. This result stands out as a clear best match.",
+    "evaluation_time_sec": 15.61,
+    "model_used": "llama3"
+  },
+  "final_relevancy": "High",
+  "final_rating": 9,
+  "final_reason": "Both models have demonstrated a high level of relevance to the keyword 'electrician services'. However, Llama3's result stands out slightly more due to its detailed specifications and wage details provided in the description, making it even more useful for the persona. This level of detail enhances the accuracy and practicality of the result, justifying a higher rating.",
+  "evaluation_time_sec": 37.71,
+  "model_used": "mistral:7b"
+}

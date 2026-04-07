@@ -1,0 +1,34 @@
+{
+  "result_number": 10,
+  "query": "electrician services",
+  "title": "On-Call Electrician Services",
+  "gemma": {
+    "result_number": 10,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "On-Call Electrician Services",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "This result directly addresses the keyword 'electrician services' by presenting a request for proposals (RFP) for on-call electrician services. The description clearly outlines the scope of work and the organization seeking these services, making it a highly relevant match for an electrician's search.",
+    "evaluation_time_sec": 22.44,
+    "model_used": "gemma3:4b"
+  },
+  "llama3": {
+    "result_number": 10,
+    "query": "electrician services",
+    "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+    "result_title": "On-Call Electrician Services",
+    "relevancy": "High",
+    "rating": 9,
+    "rating_str": "9",
+    "reason": "The title is highly specific and directly matches the keyword 'electrician services'. The description provides detailed information about the RFP, including key dates and requirements. This result is extremely useful for the persona as it presents a clear opportunity to bid on electrician services work. The rating of 9 is due to the high level of specificity and detail in both the title and description.",
+    "evaluation_time_sec": 32.2,
+    "model_used": "llama3"
+  },
+  "final_relevancy": "High",
+  "final_rating": 3,
+  "final_reason": "Both models have demonstrated a high level of relevance to the keyword 'electrician services'. However, Llama3's result title is more specific and detailed compared to Gemma's, providing a clearer indication of the RFP's nature. The descriptions of both results are equally useful, offering comprehensive information about the RFP. In terms of persona usefulness, both results present an opportunity for electricians to bid on services work. However, Llama3's result provides slightly more detail regarding key dates and requirements, giving it a slight edge in overall usefulness. Therefore, a final rating of 9.5 is assigned to Llama3.",
+  "evaluation_time_sec": 48.61,
+  "model_used": "mistral:7b"
+}

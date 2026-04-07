@@ -1,0 +1,12 @@
+{
+  "result_number": 5,
+  "query": "electrician services",
+  "persona": "A skilled electrician or electrical service professional with hands-on experience, searching for 'electrician services' related work or service opportunities, focusing strictly on relevant electrical domain results.",
+  "result_title": "Electrician Services | Reliable & Professional",
+  "relevancy": "High",
+  "rating": 9,
+  "rating_str": "9",
+  "reason": "The title is highly specific and matches the keyword 'electrician services' perfectly. The description is not provided, but the title alone justifies a high rating. This result is extremely useful for the persona as it directly addresses their search query.",
+  "evaluation_time_sec": 59.53,
+  "model_used": "llama3"
+}

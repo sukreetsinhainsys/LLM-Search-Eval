@@ -1,0 +1,17 @@
+
+🔍 Query:
+electrician services
+
+📌 Result Title:
+IFB 2026-21 Licensed Electrician Maintenance and Repairs On-Call
+
+🤖 Model Comparison:
+- Gemma → 9 (High)
+- Llama3 → 9 (High)
+
+🏁 Final Decision:
+- Rating → 9/10
+- Relevancy → High
+
+🧠 Explanation:
+Both models have demonstrated a high level of relevance to the keyword 'electrician services'. However, Llama3's result title is slightly more specific as it includes 'On-Call', which implies immediate availability or emergency services. This could potentially be more appealing to a professional electrician seeking urgent maintenance and repair services. Therefore, Llama3's result is rated slightly higher than Gemma's.

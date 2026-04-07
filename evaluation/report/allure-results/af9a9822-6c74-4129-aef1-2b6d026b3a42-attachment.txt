@@ -1,0 +1,17 @@
+
+🔍 Query:
+electrician services
+
+📌 Result Title:
+Electrical Services
+
+🤖 Model Comparison:
+- Gemma → 10 (High)
+- Llama3 → 9 (High)
+
+🏁 Final Decision:
+- Rating → 3/10
+- Relevancy → Low
+
+🧠 Explanation:
+Fallback due to parsing/model error
