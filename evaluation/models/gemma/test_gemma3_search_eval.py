@@ -2,7 +2,7 @@ import json
 import time
 import os
 import re
-import pytest
+import math
 import allure
 from deepeval.models import OllamaModel
 
@@ -10,202 +10,284 @@ from deepeval.models import OllamaModel
 # ⚙️ CONFIG
 # -------------------------------
 MODEL_NAME = "gemma3:4b"
-
-INPUT_FILE = "../results/electrician.json"
+INPUT_FILE = "../results/sheet_metal.json"
 
 BASE_DIR = os.path.dirname(__file__)
 OUTPUT_FILE = os.path.abspath(
     os.path.join(BASE_DIR, "..", "..", "output", "gemma3_results.json")
 )
 
-# -------------------------------
-# 🧩 SAFE TEXT EXTRACTOR
-# -------------------------------
-def get_text(response):
-    return response[0] if isinstance(response, tuple) else str(response)
+TOP_K = 5
+THRESHOLD = 6
+LLM_RUNS = 2  # stability
 
 # -------------------------------
-# 🧩 JSON EXTRACTOR
+# 🧩 CLEAN TEXT
 # -------------------------------
-def extract_json_array(text):
-    try:
-        return json.loads(text)
-    except:
-        pass
-
-    match = re.search(r"\[.*\]", text, re.DOTALL)
-    if match:
-        try:
-            return json.loads(match.group(0))
-        except:
-            pass
-
-    return None
-
-# -------------------------------
-# 🧠 PERSONA
-# -------------------------------
-def generate_persona(query):
-    return f"A skilled electrician or electrical service professional with hands-on experience, searching for '{query}' related work or service opportunities, focusing strictly on relevant electrical domain results."
+def clean_text(text):
+    if not text:
+        return ""
+    return re.sub(r"<[^>]*>", "", str(text)).strip().lower()
 
 # -------------------------------
 # 🔁 LLM CALL
 # -------------------------------
-def call_llm(model, prompt, retries=3):
-    for i in range(retries):
-        raw = model.generate(prompt)
-        text = get_text(raw)
+def call_llm(model, prompt):
+    raw = model.generate(prompt)
+    return str(raw)
 
-        print("\n🔍 RAW RESPONSE:\n", text[:300])
+# -------------------------------
+# 🧠 PARSER (ROBUST)
+# -------------------------------
+def parse_response(text):
+    rating = 5
+    relevancy = "Medium"
+    reason = "No reason extracted"
 
-        parsed = extract_json_array(text)
-        if parsed:
-            return parsed
+    try:
+        rating_match = re.search(r"rating\s*[:\-]\s*(\d+)", text, re.IGNORECASE)
+        relevancy_match = re.search(r"relevancy\s*[:\-]\s*(high|medium|low)", text, re.IGNORECASE)
+        reason_match = re.search(r"reason\s*[:\-]\s*(.*)", text, re.IGNORECASE | re.DOTALL)
 
-        print(f"⚠️ Retry {i+1}...")
+        if rating_match:
+            rating = int(rating_match.group(1))
 
-    return None
+        if relevancy_match:
+            relevancy = relevancy_match.group(1).capitalize()
+
+        if reason_match:
+            reason = reason_match.group(1).strip()
+            reason = re.sub(r"[\"',\)\n]+$", "", reason).strip()
+
+    except Exception as e:
+        print("⚠️ Parsing error:", e)
+
+    return rating, relevancy, reason
+
+# -------------------------------
+# 🔥 STABLE OUTPUT
+# -------------------------------
+def get_stable_llm_output(model, prompt):
+    ratings, relevancies, reasons = [], [], []
+
+    for _ in range(LLM_RUNS):
+        raw = call_llm(model, prompt)
+        rating, relevancy, reason = parse_response(raw)
+
+        ratings.append(rating)
+        relevancies.append(relevancy)
+        reasons.append(reason)
+
+    final_rating = round(sum(ratings) / len(ratings))
+    final_relevancy = max(set(relevancies), key=relevancies.count)
+    final_reason = next((r for r in reasons if r), reasons[0])
+
+    return final_rating, final_relevancy, final_reason
+
+# -------------------------------
+# 📊 METRICS
+# -------------------------------
+def compute_f1(y_true, y_pred):
+    tp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)
+    fp = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1)
+    fn = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 0)
+
+    precision = tp / (tp + fp) if (tp + fp) else 0
+    recall = tp / (tp + fn) if (tp + fn) else 0
+    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0
+
+    return {
+        "precision": round(precision, 3),
+        "recall": round(recall, 3),
+        "f1": round(f1, 3)
+    }
+
+def dcg(scores):
+    return sum(rel / math.log2(i + 2) for i, rel in enumerate(scores))
+
+def compute_ndcg(y_true, y_scores):
+    sorted_pairs = sorted(zip(y_true, y_scores), key=lambda x: x[1], reverse=True)
+    sorted_true = [x[0] for x in sorted_pairs]
+    ideal = sorted(y_true, reverse=True)
+    return round(dcg(sorted_true) / dcg(ideal), 3) if dcg(ideal) else 0
+
+def precision_at_k(y_true, y_scores, k):
+    sorted_pairs = sorted(zip(y_true, y_scores), key=lambda x: x[1], reverse=True)[:k]
+    return round(sum(t for t, _ in sorted_pairs) / k, 3)
+
+def recall_at_k(y_true, y_scores, k):
+    sorted_pairs = sorted(zip(y_true, y_scores), key=lambda x: x[1], reverse=True)[:k]
+    relevant = sum(t for t, _ in sorted_pairs)
+    total = sum(y_true)
+    return round(relevant / total, 3) if total else 0
+
+def compute_mrr(y_true, y_scores):
+    sorted_pairs = sorted(zip(y_true, y_scores), key=lambda x: x[1], reverse=True)
+    for i, (rel, _) in enumerate(sorted_pairs):
+        if rel == 1:
+            return round(1 / (i + 1), 3)
+    return 0
+
+# -------------------------------
+# 🧠 GROUND TRUTH (FIXED)
+# -------------------------------
+def derive_ground_truth(item, query):
+    text = f"{item.get('title','')} {item.get('description','')}".lower()
+    item_type = (item.get("type") or "").lower()
+
+    keyword_match = query.lower() in text
+
+    is_procurement = (
+        "rfq" in text or
+        "rfi" in text or
+        "bid" in item_type or
+        "rfp" in text
+    )
+
+    # allow procurement relevance
+    if keyword_match:
+        return 1
+
+    if is_procurement and any(word in text for word in query.split()):
+        return 1
+
+    return 0
 
 # -------------------------------
 # 🧪 TEST
 # -------------------------------
-@allure.title("Gemma Evaluation - Strict Judge (Single Execution)")
-def test_gemma_batch():
+@allure.title("Gemma Final Stable Evaluation")
+def test_gemma():
 
-    print("\n🔥 STARTING GEMMA EVALUATION (ONE BY ONE)\n")
+    print("\n🔥 GEMMA FINAL STABLE RUN\n")
 
     with open(INPUT_FILE, encoding="utf-8") as f:
         data = json.load(f)
 
-    print(f"✅ Loaded {len(data)} records")
-
     model = OllamaModel(model=MODEL_NAME, temperature=0.0)
-
-    # -------------------------------
-    # 🔥 KEYWORD LOGIC
-    # -------------------------------
-    file_name = os.path.basename(INPUT_FILE).lower()
-
-    if "electric" in file_name:
-        default_query = "electrician services"
-    else:
-        default_query = "services"
-
-    keyword = data[0].get("query", default_query)
-
-    persona = generate_persona(keyword)
-
-    print(f"👤 Persona: {persona}")
 
     final_results = []
 
-    # -------------------------------
-    # 🔁 SINGLE LOOP
-    # -------------------------------
     for i, item in enumerate(data):
 
-        print(f"\n🔹 Processing result {i+1}")
+        query = clean_text(item.get("query"))
+        title = clean_text(item.get("title"))
+        description = clean_text(item.get("description"))
+        item_type = clean_text(item.get("type"))
+        agency = clean_text(item.get("agency"))
+        organization = clean_text(item.get("organization"))
 
-        payload = [{
-            "result_number": i + 1,
-            "result_title": item.get("title", ""),
-            "description": item.get("description", "")
-        }]
+        prompt = f"""
+You are an expert search relevance evaluator.
 
-        payload_json = json.dumps(payload, indent=2)
+INPUT:
+Query: {query}
+Title: {title}
+Description: {description}
+Type: {item_type}
+Agency: {agency}
+Organization: {organization}
 
-        # ✅ FIXED INDENTATION HERE
-        prompt = (
-            "You are a strict relevancy judge. Analyze the results and return ONLY a JSON array.\n"
-            "Use double quotes for all fields and values.\n\n"
+Context:
+Procurement listings (RFQ, RFP, bids).
 
-            "FORMAT:\n"
-            "[{\n"
-            '  "result_number": <int>,\n'
-            '  "result_title": "<string>",\n'
-            '  "relevancy": "High" | "Medium" | "Low",\n'
-            '  "rating": <1-10>,\n'
-                        'reason": "<Detailed explanation (50-100 words) explaining: \
-1. How the title matches the keyword, \
-2. What the description adds (or lacks), \
-3. How useful it is for the persona, \
-4. Why this rating was assigned compared to other results>"'
-            "}]\n\n"
+--------------------------------------------------
+EVALUATION RULES
+--------------------------------------------------
 
-            f"PERSONA:\n{persona}\n\n"
-            f"KEYWORD: \"{keyword}\"\n\n"
+1. Intent & Semantic Evaluation:
+- Determine the intent of the query and the result.
+- Evaluate whether the result actually satisfies the query purpose.
+- Do NOT rely only on keyword matching.
 
-            "RULES:\n"
-            "- Evaluate ALL results (title + description)\n"
-            "- Relevance MUST be based primarily on how well the result satisfies the KEYWORD intent\n"
-            "- Persona provides context, but MUST NOT override keyword intent\n\n"
+2. Strict Match Requirement:
+- If the query is NOT clearly reflected in the title
+  AND NOT meaningfully present in the description,
 
-            "SCORING GUIDELINES:\n"
-            "- High (8-10): Direct, specific, and complete match to the keyword intent\n"
-            "- Medium (5-7): Partial or generic match, lacks detail or specificity\n"
-            "- Low (1-4): Weak, indirect, or unrelated to the keyword\n\n"
+→ rating MUST be LOW (≤ 4)
 
-            "STRICT EVALUATION RULES:\n"
-            "- Do NOT assume relevance based only on domain similarity\n"
-            "- Prefer specificity over generic matches\n"
-            "- Penalize vague or unclear results\n"
-            "- Different results MUST have different ratings if relevance differs\n"
-            "- Avoid giving all results the same score\n\n"
+- Do NOT assume or infer relevance without clear textual or semantic evidence.
 
-            "- Keep same result_number\n"
-            "- No extra text outside JSON\n\n"
+3. Direct vs Indirect Relevance:
+- Direct relevance (same subject, material, service, or domain) is required for high scores.
+- Indirect or loosely related items (tools, equipment, supporting services) must NOT receive high scores.
 
-            f"RESULTS (1 item):\n{payload_json}\n"
-        )
+4. Procurement Context Handling:
+- Procurement listings are relevant ONLY if they clearly involve the query subject.
+- Being an RFQ/RFP/bid alone does NOT make the result relevant.
+
+5. Type & Intent Validation:
+- Use "type" to validate intent alignment.
+- If query intent and result type do not align → rating MUST be ≤ 5.
+
+6. Conservative Scoring:
+- Prefer underestimation over overestimation.
+- Only assign high scores when relevance is clear and direct.
+
+--------------------------------------------------
+SCORING GUIDELINES
+--------------------------------------------------
+
+9–10 → Strong direct match (clear intent + semantic alignment)
+7–8 → Good match (minor gaps but still direct)
+4–6 → Partial or indirect relevance
+1–3 → Weak or irrelevant
+
+--------------------------------------------------
+OUTPUT FORMAT (STRICT)
+--------------------------------------------------
+
+RATING: <1-10>
+RELEVANCY: High|Medium|Low
+REASON: <concise explanation>
+"""
 
         start = time.time()
 
-        parsed = call_llm(model, prompt)
+        rating, relevancy, reason = get_stable_llm_output(model, prompt)
 
-        if not parsed:
-            print("❌ Failed, skipping...")
-            continue
+        predicted_binary = 1 if rating >= THRESHOLD else 0
+        ground_truth = derive_ground_truth(item, query)
 
-        eval_time = round(time.time() - start, 2)
-
-        item = parsed[0]
-
-        rating = int(item.get("rating", 0))
-        if rating > 10:
-            rating = int(rating / 10)
-
-        result_obj = {
-            "result_number": item.get("result_number"),
-            "query": keyword,
-            "persona": persona,
-            "result_title": item.get("result_title"),
-            "relevancy": item.get("relevancy"),
+        result = {
+            "rank": i + 1,
+            "query": query,
+            "title": title,
             "rating": rating,
-            "rating_str": str(rating),
-            "reason": item.get("reason"),
-            "evaluation_time_sec": eval_time,
-            "model_used": MODEL_NAME
+            "relevancy": relevancy,
+            "predicted_binary": predicted_binary,
+            "ground_truth": ground_truth,
+            "reason": reason,
+            "confidence": round(rating / 10, 2),
+            "evaluation_time": round(time.time() - start, 2)
         }
 
-        final_results.append(result_obj)
+        final_results.append(result)
+        print(f"✅ {i+1} → Rating: {rating}")
 
-        print(f"⭐ {result_obj['result_number']} → {rating} ({result_obj['relevancy']})")
+    y_true = [r["ground_truth"] for r in final_results]
+    y_scores = [r["rating"] for r in final_results]
+    y_pred = [r["predicted_binary"] for r in final_results]
 
-        allure.attach(
-            json.dumps(result_obj, indent=2),
-            name=f"Result {result_obj['result_number']}",
-            attachment_type=allure.attachment_type.JSON
-        )
+    summary = {
+        "total_results": len(final_results),
+        "f1": compute_f1(y_true, y_pred),
+        "ndcg": compute_ndcg(y_true, y_scores),
+        "precision@k": precision_at_k(y_true, y_scores, TOP_K),
+        "recall@k": recall_at_k(y_true, y_scores, TOP_K),
+        "mrr": compute_mrr(y_true, y_scores)
+    }
 
-    # -------------------------------
-    # 💾 SAVE
-    # -------------------------------
+    print("\n📊 FINAL METRICS:", summary)
+
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(final_results, f, indent=4)
+        json.dump({
+            "summary": summary,
+            "results": final_results
+        }, f, indent=4)
 
-    print("\n📁 Saved:", OUTPUT_FILE)
-    print("✅ GEMMA EVALUATION COMPLETED\n")
+    print("\n✅ SYSTEM COMPLETE\n")
 
     assert len(final_results) > 0

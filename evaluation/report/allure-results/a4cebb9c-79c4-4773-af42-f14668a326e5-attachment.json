@@ -1,0 +1,34 @@
+{
+  "result_number": 3,
+  "query": "sheet metal",
+  "title": "95--sheet,metal",
+  "gemma": {
+    "rank": 3,
+    "query": "sheet metal",
+    "title": "95--sheet,metal",
+    "rating": 6,
+    "relevancy": "Medium",
+    "predicted_binary": 1,
+    "ground_truth": 1,
+    "reason": "The query is \u201csheet metal,\u201d and the title \u201c95--sheet,metal\u201d contains those exact terms. However, the description is a procurement notification for a specific material (NSN 9535006305976 sheet,metal) and doesn\u2019t inherently demonstrate a broader search for sheet metal in general. It\u2019s a partial match due to the keyword presence, but the context is highly specific procurement, making it not a strong direct match.', 0",
+    "confidence": 0.6,
+    "evaluation_time": 36.45
+  },
+  "llama3": {
+    "rank": 3,
+    "query": "sheet metal",
+    "title": "95 sheet metal",
+    "rating": 5,
+    "relevancy": "Medium",
+    "predicted_binary": 0,
+    "ground_truth": 1,
+    "reason": "** The query \"sheet metal\" is directly mentioned in the title (\"95 sheet metal\") and is also present in the description (\"proposed procurement for nsn 9535006305976 sheet metal line 0001\"). This indicates a strong direct match, which justifies a high relevance score.', 0)",
+    "confidence": 0.5
+  },
+  "final_rating": 6,
+  "final_relevancy": "Medium",
+  "winner": "Gemma",
+  "confidence": 1.0,
+  "final_reason": "Llama3's rating of 5 is lower than Gemma's 6, and the reasoning provided by Llama3 suggests a strong direct match while Gemma's explanation acknowledges that the context is specific procurement, making it not a strong direct match.",
+  "evaluation_time_sec": 62.69
+}

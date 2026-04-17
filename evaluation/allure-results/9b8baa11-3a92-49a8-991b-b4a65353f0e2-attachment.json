@@ -1,0 +1,34 @@
+{
+  "result_number": 5,
+  "query": "sheet metal",
+  "title": "t75pb26036-harvey shops floor reinforcement in sheet metal shop area",
+  "gemma": {
+    "rank": 5,
+    "query": "sheet metal",
+    "title": "t75pb26036-harvey shops floor reinforcement in sheet metal shop area",
+    "rating": 7,
+    "relevancy": "Medium",
+    "predicted_binary": 1,
+    "ground_truth": 1,
+    "reason": "The query is \u201csheet metal\u201d. The title and description explicitly discuss \u201csheet metal shop\u201d and the reinforcement of a floor within that shop area for a bogie repair program. This is a direct relevance, although the document is a bid notification. There\u2019s a minor gap as it\u2019s a procurement listing, but the core subject matter aligns well.', 0",
+    "confidence": 0.7,
+    "evaluation_time": 33.23
+  },
+  "llama3": {
+    "rank": 5,
+    "query": "sheet metal",
+    "title": "t75pb26036 harvey shops floor reinforcement in sheet metal shop area",
+    "rating": 8,
+    "relevancy": "High",
+    "predicted_binary": 1,
+    "ground_truth": 1,
+    "reason": "The query \"sheet metal\" is directly mentioned in the title (\"t75pb26036 harvey shops floor reinforcement in sheet metal shop area\") and is also present in the description (\"b sheet b b metal b shop\"). The procurement listing clearly involves the subject of sheet metal, as it describes a project to reinforce the floor in a sheet metal shop. The query intent and result type align, making this a good match.\\n\\nNote that I did not rate this high as a 9 or 10 because while the query is directly mentioned, it\\'s not the only topic discussed in the description (the project also involves bogie repair and overhaul). However, the relevance of sheet metal to the procurement listing is still strong enough to warrant a good match.', 0)",
+    "confidence": 0.8
+  },
+  "final_rating": 7,
+  "final_relevancy": "Medium",
+  "winner": "Gemma",
+  "confidence": 1.0,
+  "final_reason": "Gemma's rating and reasoning more accurately reflect the relevance between the query and result compared to Llama3.",
+  "evaluation_time_sec": 64.08
+}

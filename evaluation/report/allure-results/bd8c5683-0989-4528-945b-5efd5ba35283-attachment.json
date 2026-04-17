@@ -1,0 +1,34 @@
+{
+  "result_number": 11,
+  "query": "sheet metal",
+  "title": "on-call emergency welding/metal fabrication services (240293-002)",
+  "gemma": {
+    "rank": 11,
+    "query": "sheet metal",
+    "title": "on-call emergency welding/metal fabrication services (240293-002)",
+    "rating": 4,
+    "relevancy": "Low",
+    "predicted_binary": 0,
+    "ground_truth": 1,
+    "reason": "The query is \u201csheet metal,\u201d and the result is a bid notification for welding and metal fabrication services. While the subject matter relates to metal, it\u2019s an *emergency* service bid, not a general inquiry about sheet metal. The description doesn\u2019t explicitly mention sheet metal specifications or applications, making the relevance indirect and at best, partial.', 0",
+    "confidence": 0.4,
+    "evaluation_time": 37.97
+  },
+  "llama3": {
+    "rank": 11,
+    "query": "sheet metal",
+    "title": "on call emergency welding metal fabrication services 240293 002",
+    "rating": 5,
+    "relevancy": "Medium",
+    "predicted_binary": 0,
+    "ground_truth": 1,
+    "reason": "** The bid notification directly involves sheet metal as part of its services, making it a strong match that satisfies the query purpose.', 0)",
+    "confidence": 0.5
+  },
+  "final_rating": 5,
+  "final_relevancy": "Medium",
+  "winner": "Llama3",
+  "confidence": 1.0,
+  "final_reason": "Llama3's rating (5) is more accurate in reflecting the actual relevance between the query and the result compared to Gemma's (4).",
+  "evaluation_time_sec": 55.32
+}

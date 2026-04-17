@@ -1,6 +1,0 @@
- {
-  "result_number": 1,
-  "final_relevancy": "High",
-  "final_rating": 9.5,
-  "final_reason": "Both models have demonstrated a high level of relevance to the keyword 'electrician services'. However, Llama3's title is more specific and accurately reflects the content of the description, making it slightly more useful for the searcher. The detailed information about the RFP in the description also contributes to its utility for skilled electricians or electrical service professionals. Gemma's result is still highly relevant due to its alignment with the search intent, but Llama3's title and description provide a more direct connection to the keyword."
-}

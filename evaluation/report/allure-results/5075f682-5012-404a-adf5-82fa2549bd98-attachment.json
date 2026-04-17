@@ -1,0 +1,34 @@
+{
+  "result_number": 2,
+  "query": "sheet metal",
+  "title": "sheet, metal",
+  "gemma": {
+    "rank": 2,
+    "query": "sheet metal",
+    "title": "sheet, metal",
+    "rating": 3,
+    "relevancy": "Low",
+    "predicted_binary": 0,
+    "ground_truth": 1,
+    "reason": "The query is \u201csheet metal,\u201d and the title is \u201csheet, metal.\u201d While there\u2019s a keyword match, the description is a lengthy RFQ notification for the Department of Defense regarding sheet metal, but it\u2019s framed as a Request for Information (RFI) and not a direct solicitation. The relevance is weak due to the context of an RFI and the lack of a clear procurement intent.', 0",
+    "confidence": 0.3,
+    "evaluation_time": 35.46
+  },
+  "llama3": {
+    "rank": 2,
+    "query": "sheet metal",
+    "title": "sheet metal",
+    "rating": 3,
+    "relevancy": "Low",
+    "predicted_binary": 0,
+    "ground_truth": 1,
+    "reason": "The query \"sheet metal\" is directly reflected in the title of the bid notification, which is a clear indication of relevance. Additionally, the description mentions sheet metal as part of the procurement listing, further supporting the high rating.\\n\\nThe result satisfies the intent of the query, which is to find a procurement listing related to sheet metal. The result is not just a keyword match, but rather a meaningful and direct co ection to the query subject.', 0)",
+    "confidence": 0.3
+  },
+  "final_rating": 3,
+  "final_relevancy": "Low",
+  "winner": "Gemma",
+  "confidence": "1.0",
+  "final_reason": "While both models rate the relevance as low (3), Gemma's reasoning suggests a weaker connection to the query due to the context of an RFI and lack of procurement intent, compared to Llama3's reasoning which highlights a direct reflection of the query in the title and description.",
+  "evaluation_time_sec": 61.06
+}
