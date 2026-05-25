@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-04",
+  "environment": "UAT",
+  "user": "testing+168405@instantmarkets.com",
+  "company": "RB Creative Solutions",
+  "personaType": "Digital Marketing",
+  "searchCategory": "Marketing & Creative",
+  "personaDescription": "Website, social media, digital marketing focus",
+  "keyword": "social media management",
+  "location": "",
+  "expectedPersonaContext": "Same user — social media persona reinforced",
+  "testNotes": "Synonym within same persona — consistency test",
+  "priority": "P1",
+  "titles": [
+    "On-Demand Technical Expertise for Web Optimization, UI/UX Design, and Content",
+    "INF RFP - Public Relations Analytics Tool",
+    "RFP-2026-43 Digital Community Engagement Software Platform",
+    "The Provision of Social Media Aggregation Services",
+    "Salesforce Marketing Platform Professional Services / Services professionnelles des plateforme Salesforce Marketing >>"
+  ]
+}

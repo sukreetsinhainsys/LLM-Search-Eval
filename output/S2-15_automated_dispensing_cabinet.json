@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-15",
+  "environment": "UAT",
+  "user": "testing+128675@instantmarkets.com",
+  "company": "ARxIUM",
+  "personaType": "Pharmacy Automation",
+  "searchCategory": "Healthcare & Medical",
+  "personaDescription": "Medication storage, pharmacy automation, acute care",
+  "keyword": "automated dispensing cabinet",
+  "location": "",
+  "expectedPersonaContext": "Same user — synonym NOT in search history",
+  "testNotes": "Synonym test: RAG surfaces adjacent terms from persona",
+  "priority": "P1",
+  "titles": [
+    "Notice of Intent to Award / Sole Source - Pyxis Automated Dispensing Systems for controlled drugs & medication services - Tsaile Health Center",
+    "6515--Yuma Omnicell XT Cabinet",
+    "HS-1146 - Equipment Maintenance and Repair (EMARS) - Automated Medication Dispensing Cabinets (RFR) - Closing: Continuou",
+    "Notice of Intent to award sole source ScriptPro USA Inc.",
+    "Notice of Intent to award sole source - ScriptPro USA Inc. - Tsaile Health Center"
+  ]
+}

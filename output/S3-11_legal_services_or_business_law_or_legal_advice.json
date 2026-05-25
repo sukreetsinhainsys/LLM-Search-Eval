@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-11",
+  "environment": "UAT",
+  "user": "testing+168711@instantmarkets.com",
+  "company": "Consolidated Collaborative",
+  "personaType": "Security + Legal",
+  "searchCategory": "Professional Services",
+  "personaDescription": "Physical security, armed/unarmed legal services, business law",
+  "keyword": "legal services or business law or legal advice",
+  "location": "",
+  "expectedPersonaContext": "Legal services persona — same user, cross-domain searching",
+  "testNotes": "Cross-domain security firm searching legal services",
+  "priority": "P1",
+  "titles": [
+    "RFP: CITY ATTORNEY LEGAL SERVICES",
+    "Request for Proposals (RFP) - Municipal Legal Services",
+    "RFQ Outside Counsel (AUTHORITY COUNSEL, AUTHORITY COUNSEL (CONFLICTS), SPECIAL COUNSELS SERVICES) RM-200603",
+    "LEGAL SERVICES",
+    "Legal Services"
+  ]
+}

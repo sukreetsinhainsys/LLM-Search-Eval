@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-06",
+  "environment": "UAT",
+  "user": "testing+118644@instantmarkets.com",
+  "company": "Hir Technology",
+  "personaType": "Emerging Tech",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "Azure, AWS, AI transportation — 5G infrastructure",
+  "keyword": "artificial intelligence",
+  "location": "",
+  "expectedPersonaContext": "Same user — AI as primary company focus",
+  "testNotes": "AI/search persona ranks AI contracts higher",
+  "priority": "P1",
+  "titles": [
+    "Enterprise Artificial Intelligence: Platforms, Services, and Integrated Delivery",
+    "Enterprise Artificial Intelligence: Platforms, Services, and Integrated Delivery",
+    "Enterprise Artificial Intelligence: Platforms, Services, and Integrated Delivery",
+    "Enterprise Artificial Intelligence-Platforms, Integrated Delivery",
+    "Enterprise Artificial Intelligence: Platforms, Services, and Integrated Delivery"
+  ]
+}

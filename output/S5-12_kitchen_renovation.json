@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-12",
+  "environment": "UAT",
+  "user": "testing+38313@instantmarkets.com",
+  "company": "Rental Solutions & Events",
+  "personaType": "Event + Renovation",
+  "searchCategory": "Construction & Trades",
+  "personaDescription": "School renovation, events, classroom — 13 alerts",
+  "keyword": "kitchen renovation",
+  "location": "",
+  "expectedPersonaContext": "Same user — without only named entity persona still influences context",
+  "testNotes": "Keyword without entity; does persona add school context?",
+  "priority": "P1",
+  "titles": [
+    "IFB OSHKOSH CONVENTION CENTER: COMMERCIAL KITCHEN EQUIPMENT",
+    "Rénovation cuisine et caféteria",
+    "Kitchen Renovation",
+    "Kitchen Renovation",
+    "University of Sudbury Residence - Kitchen Renovations"
+  ]
+}

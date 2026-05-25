@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-03",
+  "environment": "UAT",
+  "user": "testing+168405@instantmarkets.com",
+  "company": "RB Creative Solutions",
+  "personaType": "Digital Marketing",
+  "searchCategory": "Marketing & Creative",
+  "personaDescription": "Website, social media, digital marketing focus",
+  "keyword": "website design",
+  "location": "",
+  "expectedPersonaContext": "Small creative agency pursuing government website contracts",
+  "testNotes": "Persona: digital creative agency",
+  "priority": "P1",
+  "titles": [
+    "RFQ for Technical Consultant and Web Development Services (PCS# 222000-11627-RFQ)",
+    "Website Redesign",
+    "Website and Private Resource Portal Redesign and Redevelopment",
+    "Town of Mahone Bay Website Redesign & Support Services",
+    "Albany State University Website Rebuild, Redesign, and Maintenace"
+  ]
+}

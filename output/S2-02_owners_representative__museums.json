@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-02",
+  "environment": "UAT",
+  "user": "testing+168388@instantmarkets.com",
+  "company": "Maass LLC",
+  "personaType": "Owners Rep",
+  "searchCategory": "Construction & Trades",
+  "personaDescription": "Focused owners representative / museum construction advisory",
+  "keyword": "owners representative, museums",
+  "location": "",
+  "expectedPersonaContext": "Owners rep with cultural institution specialty",
+  "testNotes": "Combined keyword comma-separated — real search pattern",
+  "priority": "P1",
+  "titles": [
+    "Musée des Cultures du Monde (MCM), Rénovations et mise à niveau.",
+    "Architect/Engineer Services for the Navajo Code Talkers Museum in Farmington, New Mexico",
+    "The Museum at FIT History Gallery Renovation",
+    "Museum Exterior Renovations",
+    "Community Museum Office Renovation"
+  ]
+}

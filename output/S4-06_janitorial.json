@@ -1,0 +1,21 @@
+{
+  "testCase": "S4-06",
+  "environment": "UAT",
+  "user": "testing+126733@instantmarkets.com",
+  "company": "Federal Gov Advisors",
+  "personaType": "Government Procurement",
+  "searchCategory": "Facility & Janitorial",
+  "personaDescription": "Janitorial procurement alerting — 11k+ searches",
+  "keyword": "janitorial",
+  "location": "",
+  "expectedPersonaContext": "Massive volume user — tactical janitorial persona",
+  "testNotes": "Volume test: does persona dominate across 40k keywords?",
+  "priority": "P1",
+  "titles": [
+    "Comprehensive Janitorial Services",
+    "Janitorial Services",
+    "Janitorial Services for Public Safety Complex Non-Mandatory Pre-Proposal Conference /Job Site 5.21.26 9AM",
+    "Janitorial and Maintenance Services for GCCISD Administration Building (opens PDF document)",
+    "Janitorial/Custodial Services (LEC)"
+  ]
+}

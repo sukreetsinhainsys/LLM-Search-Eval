@@ -1,0 +1,21 @@
+{
+  "testCase": "S1-12",
+  "environment": "UAT",
+  "user": "testing+1189@instantmarkets.com",
+  "company": "New Visitor",
+  "personaType": "No Persona",
+  "searchCategory": "Healthcare & Medical",
+  "personaDescription": "Zero history — niche healthcare query",
+  "keyword": "medical courier",
+  "location": null,
+  "expectedPersonaContext": "None — fallback to keyword ranking",
+  "testNotes": "Niche healthcare cold-start load",
+  "priority": "P3",
+  "titles": [
+    "Specimen Transport",
+    "RFR 221931 Courier Services",
+    "VISN1 Lab/Pathology/Pharmacy Courier Service",
+    "STAT Laboratory Courier Services",
+    "IFB 8124 - Courier Services"
+  ]
+}

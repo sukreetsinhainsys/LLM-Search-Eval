@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-05",
+  "environment": "UAT",
+  "user": "testing+168462@instantmarkets.com",
+  "company": "Engift",
+  "personaType": "Blockchain OR / Marketing Tech",
+  "searchCategory": "Marketing & Creative",
+  "personaDescription": "Social marketing, social commerce OR construction engagement platform",
+  "keyword": "social marketing or social commerce or content tools or engagement platform or customer experience",
+  "location": "",
+  "expectedPersonaContext": "Full OR query from actual production search",
+  "testNotes": "Extremely noisy formula",
+  "priority": "P1",
+  "titles": [
+    "The Provision of Social Media Aggregation Services",
+    "Marketing Automation Platform",
+    "UNG - Student Support AI",
+    "Salesforce Marketing Platform Professional Services / Services professionnelles des plateforme Salesforce Marketing >>",
+    "Adobe Experience Manager Implementation & Digital"
+  ]
+}

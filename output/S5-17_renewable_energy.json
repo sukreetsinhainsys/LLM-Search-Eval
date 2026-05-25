@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-17",
+  "environment": "UAT",
+  "user": "testing+150710@instantmarkets.com",
+  "company": "Vantage Point Solutions",
+  "personaType": "Energy Consulting",
+  "searchCategory": "Environmental",
+  "personaDescription": "Renewable energy, rate design, sustainability + 8 alerts",
+  "keyword": "renewable energy",
+  "location": "",
+  "expectedPersonaContext": "Alert-backed subscriber — persona very clear",
+  "testNotes": "Benchmark well-established persona",
+  "priority": "P2",
+  "titles": [
+    "All-Source Carbon-Free Energy Resources and Energy Storage",
+    "935707 Blatchford Renewable Energy Centres (IPD)",
+    "Electrical Energy Power Generation Equipment with Related Parts, Supplies, and Services",
+    "Battery Energy Storage System Installation & Integration",
+    "Electrical Energy Power Generation Equipment with Related Parts, Supplies, and Services"
+  ]
+}

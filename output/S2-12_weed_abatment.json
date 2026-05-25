@@ -1,0 +1,17 @@
+{
+  "testCase": "S2-12",
+  "environment": "UAT",
+  "user": "testing+131845@instantmarkets.com",
+  "company": "T&R Restore",
+  "personaType": "Habitat Restoration",
+  "searchCategory": "Environmental",
+  "personaDescription": "Weed abatement + habitat restoration — California focus",
+  "keyword": "weed abatment",
+  "location": "California, USA",
+  "expectedPersonaContext": "Same user — misspelling tolerance test",
+  "testNotes": "Typo: weed abatment vs. weed abatement",
+  "priority": "P1",
+  "titles": [
+    "NO_RESULTS_FOUND"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-01",
+  "environment": "UAT",
+  "user": "testing+168464@instantmarkets.com",
+  "company": "Tech Mahindra Americas",
+  "personaType": "IT + Healthcare",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "IT services consulting, digital transformation, health plan innovation",
+  "keyword": "it services",
+  "location": "",
+  "expectedPersonaContext": "Large IT services firm — IT consulting + healthcare",
+  "testNotes": "Cross-domain blending",
+  "priority": "P1",
+  "titles": [
+    "System Integrator (SI) Services",
+    "IT Professional Services",
+    "Services professionnels liés à la gestion et à la transformation numérique des documents",
+    "Mitacs IT Staff Augmentation Services",
+    "CONSULTING SERVICES - IT RESOURCES ASSESSMENT & MASTER PLAN"
+  ]
+}

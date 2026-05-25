@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-19",
+  "environment": "UAT",
+  "user": "testing+83536@instantmarkets.com",
+  "company": "CF Equipment",
+  "personaType": "Niche Electronics",
+  "searchCategory": "Hardware & Equipment",
+  "personaDescription": "CFC hand copier equipment reseller",
+  "keyword": "cf flash card copier",
+  "location": "",
+  "expectedPersonaContext": "Extremely niche copier/fax/media equipment specialist",
+  "testNotes": "Exact searchable niche; unique production term",
+  "priority": "P1",
+  "titles": [
+    "DSC-PROGRAMMED CARD",
+    "Anthology Flash Fiction Competition 2026",
+    "CLASS 2 ARK FLASH RATED CLOTHING DOT ELECTRICIANS",
+    "Custom Wax Flash Out Electric Car Kiln",
+    "Copier/Multi-Function Device Printers and Services"
+  ]
+}

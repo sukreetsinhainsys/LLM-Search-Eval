@@ -6,19 +6,23 @@
   "directories": {
     "test": "tests"
   },
-"scripts": {
-  "test:ai": "npx playwright test && python evaluation/relevance_test.py"
-},
+  "scripts": {
+    "test:ai": "npx playwright test && python evaluation/relevance_test.py"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.58.2"
+    "@playwright/test": "^1.59.1"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@modelcontextprotocol/sdk": "^1.28.0",
+    "dotenv": "^17.4.2",
+    "nodemailer": "^8.0.7",
+    "openai": "^6.35.0",
     "playwright": "^1.58.2",
-    "playwright-core": "^1.58.2"
+    "playwright-core": "^1.58.2",
+    "xlsx": "^0.18.5"
   }
 }

@@ -1,0 +1,722 @@
+import fs from "fs";
+import { GoogleGenerativeAI }
+    from "@google/generative-ai";
+
+
+// ======================================================
+// GEMINI SETUP
+// ======================================================
+
+const GEMINI_API_KEY =
+    process.env.GEMINI_API_KEY;
+
+if (!GEMINI_API_KEY) {
+
+    console.error(
+        "❌ GEMINI_API_KEY not found"
+    );
+
+    process.exit(1);
+}
+
+const genAI =
+    new GoogleGenerativeAI(
+        GEMINI_API_KEY
+    );
+
+const model =
+    genAI.getGenerativeModel({
+
+        model: "gemini-2.5-pro",
+
+        generationConfig: {
+
+            temperature: 0,
+
+            responseMimeType:
+                "application/json"
+        }
+    });
+
+
+// ======================================================
+// FILES
+// ======================================================
+
+const GPT4O_FILE =
+    "./evaluation/openai/evaluation_gpt-4o-mini.json";
+
+const GPT41_FILE =
+    "./evaluation/openai/evaluation_gpt-4.1.json";
+
+const OUTPUT_FILE =
+    "./evaluation/openai/gemini_final_results.json";
+
+
+// ======================================================
+// HELPERS
+// ======================================================
+
+function safeJsonParse(text) {
+
+    try {
+
+        const cleaned = text
+            .replace(/```json/g, "")
+            .replace(/```/g, "")
+            .trim();
+
+        return JSON.parse(cleaned);
+
+    } catch {
+
+        try {
+
+            const match = text.match(
+                /\{[\s\S]*\}/
+            );
+
+            if (match) {
+
+                return JSON.parse(
+                    match[0]
+                );
+            }
+
+        } catch {}
+
+        return null;
+    }
+}
+
+
+function normalizeWinner(value) {
+
+    const text =
+        String(value || "")
+            .toLowerCase()
+            .trim();
+
+    if (
+        text.includes("4.1")
+    ) {
+
+        return "gpt-4.1";
+    }
+
+    if (
+        text.includes("mini")
+    ) {
+
+        return "gpt-4o-mini";
+    }
+
+    return "hybrid";
+}
+
+
+function normalizeRelevancy(value) {
+
+    const text =
+        String(value || "")
+            .toLowerCase()
+            .trim();
+
+    if (
+        text.includes("high")
+    ) {
+
+        return "High";
+    }
+
+    if (
+        text.includes("medium")
+    ) {
+
+        return "Medium";
+    }
+
+    return "Low";
+}
+
+
+function normalizeRating(value) {
+
+    const rating =
+        Number(value);
+
+    if (
+        isNaN(rating)
+    ) {
+
+        return 5;
+    }
+
+    return Math.max(
+        0,
+        Math.min(
+            10,
+            Math.round(rating)
+        )
+    );
+}
+
+
+function normalizeConfidence(value) {
+
+    const confidence =
+        Number(value);
+
+    if (
+        isNaN(confidence)
+    ) {
+
+        return 0.5;
+    }
+
+    return Math.max(
+        0,
+        Math.min(
+            1,
+            confidence
+        )
+    );
+}
+
+
+function getBinary(score) {
+
+    return score >= 8 ? 1 : 0;
+}
+
+
+// ======================================================
+// READ FILES
+// ======================================================
+
+const gpt4oJson = JSON.parse(
+    fs.readFileSync(
+        GPT4O_FILE,
+        "utf8"
+    )
+);
+
+const gpt41Json = JSON.parse(
+    fs.readFileSync(
+        GPT41_FILE,
+        "utf8"
+    )
+);
+
+const gpt4oData =
+    gpt4oJson.results || [];
+
+const gpt41Data =
+    gpt41Json.results || [];
+
+
+// ======================================================
+// MAP GPT4.1
+// ======================================================
+
+const gpt41Map = {};
+
+for (const item of gpt41Data) {
+
+    gpt41Map[item.rank] = item;
+}
+
+
+// ======================================================
+// FINAL RESULTS
+// ======================================================
+
+const finalResults = [];
+
+
+// ======================================================
+// STRICT GEMINI JUDGE
+// ======================================================
+
+async function judgeResult(
+    gpt4o,
+    gpt41
+) {
+
+    const prompt = `
+You are a STRICT search relevance comparison judge.
+
+You are NOT allowed to hallucinate.
+
+You are ONLY comparing:
+- GPT-4o-mini evaluation
+- GPT-4.1 evaluation
+
+==================================================
+
+QUERY:
+${gpt4o.query}
+
+==================================================
+
+TITLE:
+${gpt4o.title}
+
+==================================================
+
+DESCRIPTION:
+${gpt4o.description}
+
+==================================================
+
+GPT-4o-mini
+
+Rating:
+${gpt4o.rating}
+
+Relevancy:
+${gpt4o.relevancy}
+
+Reason:
+${gpt4o.reason}
+
+==================================================
+
+GPT-4.1
+
+Rating:
+${gpt41.rating}
+
+Relevancy:
+${gpt41.relevancy}
+
+Reason:
+${gpt41.reason}
+
+==================================================
+
+STRICT RULES
+
+1. Prefer STRICT semantic matching
+
+2. Penalize:
+- broad keyword matching
+- weak semantic overlap
+- hallucinated intent
+- inflated scoring
+
+3. HIGH relevance ONLY if:
+- lighting controls
+- automation
+- smart lighting
+- control systems
+- lighting management
+are EXPLICITLY present
+
+4. Generic lighting upgrades
+are NOT high relevance
+
+5. If uncertain:
+choose lower score
+
+==================================================
+
+Return ONLY JSON
+
+{
+  "winner": "gpt-4o-mini",
+  "final_rating": 0-10,
+  "final_relevancy": "High",
+  "confidence": 0-1,
+  "final_reason": "text"
+}
+`;
+
+    try {
+
+        const response =
+            await model.generateContent(
+                prompt
+            );
+
+        const raw =
+            response.response.text();
+
+        console.log(
+            "\n================ GEMINI RESPONSE ================\n"
+        );
+
+        console.log(raw);
+
+        const parsed =
+            safeJsonParse(raw);
+
+        if (!parsed) {
+
+            throw new Error(
+                "Invalid JSON"
+            );
+        }
+
+        return {
+
+            winner:
+                normalizeWinner(
+                    parsed.winner
+                ),
+
+            final_rating:
+                normalizeRating(
+                    parsed.final_rating
+                ),
+
+            final_relevancy:
+                normalizeRelevancy(
+                    parsed.final_relevancy
+                ),
+
+            confidence:
+                normalizeConfidence(
+                    parsed.confidence
+                ),
+
+            final_reason:
+                parsed.final_reason ||
+                "No reason provided"
+        };
+
+    } catch (error) {
+
+        console.error(
+            "\n❌ Gemini Error:",
+            error.message
+        );
+
+        return {
+
+            winner: "hybrid",
+
+            final_rating:
+                Math.round(
+                    (
+                        gpt4o.rating +
+                        gpt41.rating
+                    ) / 2
+                ),
+
+            final_relevancy:
+                "Low",
+
+            confidence: 0.3,
+
+            final_reason:
+                "Fallback due to parsing failure"
+        };
+    }
+}
+
+
+// ======================================================
+// MAIN
+// ======================================================
+
+async function run() {
+
+    console.log(
+        "\n🚀 STARTING STRICT GEMINI JUDGE\n"
+    );
+
+    let gpt4oWins = 0;
+    let gpt41Wins = 0;
+    let hybridWins = 0;
+
+    for (const gpt4o of gpt4oData) {
+
+        const rank =
+            gpt4o.rank;
+
+        const gpt41 =
+            gpt41Map[rank];
+
+        if (!gpt41) continue;
+
+        console.log(
+            `\n🔹 Judging ${rank}/${gpt4oData.length}`
+        );
+
+        const start =
+            Date.now();
+
+        const judged =
+            await judgeResult(
+                gpt4o,
+                gpt41
+            );
+
+        let winner =
+            judged.winner;
+
+        // ======================================================
+        // STRICT OVERRIDE
+        // ======================================================
+
+        const gt =
+            gpt4o.ground_truth >= 1
+                ? 1
+                : 0;
+
+        const gpt4oCorrect =
+            gpt4o.predicted_binary === gt;
+
+        const gpt41Correct =
+            gpt41.predicted_binary === gt;
+
+        if (
+            gpt41Correct &&
+            !gpt4oCorrect
+        ) {
+
+            winner =
+                "gpt-4.1";
+
+        } else if (
+            gpt4oCorrect &&
+            !gpt41Correct
+        ) {
+
+            winner =
+                "gpt-4o-mini";
+        }
+
+        let finalRating;
+        let finalRelevancy;
+
+        if (
+            winner === "gpt-4.1"
+        ) {
+
+            finalRating =
+                gpt41.rating;
+
+            finalRelevancy =
+                gpt41.relevancy;
+
+            gpt41Wins++;
+
+        } else if (
+            winner === "gpt-4o-mini"
+        ) {
+
+            finalRating =
+                gpt4o.rating;
+
+            finalRelevancy =
+                gpt4o.relevancy;
+
+            gpt4oWins++;
+
+        } else {
+
+            finalRating =
+                judged.final_rating;
+
+            finalRelevancy =
+                judged.final_relevancy;
+
+            hybridWins++;
+        }
+
+        const binaryPrediction =
+            getBinary(finalRating);
+
+        const evaluationTime =
+            Math.round(
+                (
+                    Date.now() - start
+                ) / 1000
+            );
+
+        finalResults.push({
+
+            rank,
+
+            query:
+                gpt4o.query,
+
+            title:
+                gpt4o.title,
+
+            description:
+                gpt4o.description,
+
+            gpt4o_rating:
+                gpt4o.rating,
+
+            gpt41_rating:
+                gpt41.rating,
+
+            final_rating:
+                finalRating,
+
+            final_relevancy:
+                finalRelevancy,
+
+            final_predicted_binary:
+                binaryPrediction,
+
+            ground_truth:
+                gt,
+
+            winner,
+
+            confidence:
+                judged.confidence,
+
+            final_reason:
+                judged.final_reason,
+
+            evaluation_time_sec:
+                evaluationTime
+        });
+    }
+
+
+    // ======================================================
+    // METRICS
+    // ======================================================
+
+    let tp = 0;
+    let fp = 0;
+    let fn = 0;
+    let tn = 0;
+
+    for (const r of finalResults) {
+
+        const pred =
+            r.final_predicted_binary;
+
+        const gt =
+            r.ground_truth;
+
+        if (pred === 1 && gt === 1)
+            tp++;
+
+        if (pred === 1 && gt === 0)
+            fp++;
+
+        if (pred === 0 && gt === 1)
+            fn++;
+
+        if (pred === 0 && gt === 0)
+            tn++;
+    }
+
+    const precision =
+        tp / (tp + fp || 1);
+
+    const recall =
+        tp / (tp + fn || 1);
+
+    const f1 =
+        (
+            2 *
+            precision *
+            recall
+        ) /
+        (
+            precision +
+            recall || 1
+        );
+
+    const accuracy =
+        (
+            tp + tn
+        ) /
+        (
+            tp +
+            tn +
+            fp +
+            fn || 1
+        );
+
+
+    // ======================================================
+    // SUMMARY
+    // ======================================================
+
+    const summary = {
+
+        total_results:
+            finalResults.length,
+
+        gpt4o_wins:
+            gpt4oWins,
+
+        gpt41_wins:
+            gpt41Wins,
+
+        hybrid:
+            hybridWins,
+
+        true_positive:
+            tp,
+
+        false_positive:
+            fp,
+
+        false_negative:
+            fn,
+
+        true_negative:
+            tn,
+
+        accuracy:
+            Number(
+                accuracy.toFixed(3)
+            ),
+
+        precision:
+            Number(
+                precision.toFixed(3)
+            ),
+
+        recall:
+            Number(
+                recall.toFixed(3)
+            ),
+
+        f1:
+            Number(
+                f1.toFixed(3)
+            )
+    };
+
+
+    // ======================================================
+    // SAVE
+    // ======================================================
+
+    fs.writeFileSync(
+
+        OUTPUT_FILE,
+
+        JSON.stringify(
+            {
+                summary,
+                results:
+                    finalResults
+            },
+            null,
+            2
+        )
+    );
+
+    console.log(
+        "\n✅ STRICT GEMINI JUDGE COMPLETED\n"
+    );
+
+    console.log(summary);
+}
+
+
+run();

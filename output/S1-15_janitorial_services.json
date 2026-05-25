@@ -1,0 +1,21 @@
+{
+  "testCase": "S1-15",
+  "environment": "UAT",
+  "user": "testing+1192@instantmarkets.com",
+  "company": "Returning Visitor",
+  "personaType": "Weak Signal",
+  "searchCategory": "Facility & Janitorial",
+  "personaDescription": "IDENTIFIED — 5 historical searches, no registration",
+  "keyword": "janitorial services",
+  "location": "Florida, USA",
+  "expectedPersonaContext": "Weak: 5 historical + single-topic but not yet a persona",
+  "testNotes": "Repeated cold-start — should not yet personalize",
+  "priority": "P2",
+  "titles": [
+    "Janitorial/Custodial Services (LEC)",
+    "Janitorial Services",
+    "Janitorial Services Collier County",
+    "Original ITB-D1 Swift Janitorial Services",
+    "JANITORIAL SERVICES GREENVILLE MAINT."
+  ]
+}

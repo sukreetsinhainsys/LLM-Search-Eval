@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-10",
+  "environment": "UAT",
+  "user": "testing+160108@instantmarkets.com",
+  "company": "Himanshu A Trivedi CPA",
+  "personaType": "Finance + IT",
+  "searchCategory": "Environmental",
+  "personaDescription": "CPA advisory cloud, AWS tools, cloud business — 0 alerts",
+  "keyword": "solar",
+  "location": "",
+  "expectedPersonaContext": "Same user — solar within CPA advisory persona",
+  "testNotes": "Cross-domain finance user searching sustainability",
+  "priority": "P2",
+  "titles": [
+    "Solar Photovoltaic System Design, Installation, and Incentive Support",
+    "Solar at the Town of Old Lyme Landfill",
+    "Community Solar - Port of Ridgefield",
+    "LOT 1 SOLAR & LOT 3 SOLAR/ENERGY STORAGE PROJECTS (SLPPA and/or ESSLA)",
+    "Lot 1 Solar and Lot 3 Solar/Energy Storage Projects"
+  ]
+}

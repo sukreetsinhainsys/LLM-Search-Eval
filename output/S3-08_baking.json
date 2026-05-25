@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-08",
+  "environment": "UAT",
+  "user": "testing+169051@instantmarkets.com",
+  "company": "Costa Flour Creations",
+  "personaType": "Food + Events",
+  "searchCategory": "Food & Hospitality",
+  "personaDescription": "Baking, cakes, catering custom event desserts — small business",
+  "keyword": "baking",
+  "location": "",
+  "expectedPersonaContext": "Small food business pursuing catering/event service contracts",
+  "testNotes": "Niche food persona — creative small business",
+  "priority": "P2",
+  "titles": [
+    "Fresh Baked Goods",
+    "Fresh Baked Goods - Extended Response (opens PDF document)",
+    "UNIVERSITY OF WASHINGTON HOUSING & FOOD SERVICES PIZZA INGREDIENTS RFP # GSPI0526",
+    "UNIVERSITY OF WASHINGTON HOUSING & FOOD SERVICES PIZZA INGREDIENTS RFP # GSPI0526",
+    "IFB 6510-200 Bread"
+  ]
+}

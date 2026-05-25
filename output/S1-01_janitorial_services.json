@@ -1,0 +1,21 @@
+{
+  "testCase": "S1-01",
+  "environment": "UAT",
+  "user": "testing+1178@instantmarkets.com",
+  "company": "New Visitor",
+  "personaType": "No Persona",
+  "searchCategory": "Facility & Janitorial",
+  "personaDescription": "Zero history — brand new IDENTIFIED user",
+  "keyword": "janitorial services",
+  "location": null,
+  "expectedPersonaContext": "None — fallback to keyword ranking",
+  "testNotes": "Baseline: must match or beat Elastic",
+  "priority": "P1",
+  "titles": [
+    "Janitorial Cleaning Services",
+    "Janitorial Services",
+    "Janitorial Services",
+    "Comprehensive Janitorial Services",
+    "Janitorial Services"
+  ]
+}

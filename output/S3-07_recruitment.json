@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-07",
+  "environment": "UAT",
+  "user": "testing+168589@instantmarkets.com",
+  "company": "Infinite Tek Inc.",
+  "personaType": "Staffing",
+  "searchCategory": "Staffing & HR",
+  "personaDescription": "IT staffing, recruitment staff augmentation — multi-keyword",
+  "keyword": "recruitment",
+  "location": "",
+  "expectedPersonaContext": "Synonymous keyword — same persona intent",
+  "testNotes": "Synonym recruitment vs staffing test",
+  "priority": "P2",
+  "titles": [
+    "Executive Search and Recruiting",
+    "PR2536-536-26 Executive Search Services",
+    "Executive Recruiting - Wealth, Capital Markets and Risk",
+    "International Student Recruitment",
+    "Staffing & Human Resources"
+  ]
+}

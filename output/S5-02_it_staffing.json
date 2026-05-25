@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-02",
+  "environment": "UAT",
+  "user": "testing+43619@instantmarkets.com",
+  "company": "Kastech Software Solutions",
+  "personaType": "ERP + Cloud",
+  "searchCategory": "Staffing & HR",
+  "personaDescription": "Oracle/SAP ERP, cloud, IT staffing",
+  "keyword": "it staffing",
+  "location": "",
+  "expectedPersonaContext": "Same user — IT staffing within ERP persona context",
+  "testNotes": "Does staffing rank filter to ERP staffing companies?",
+  "priority": "P1",
+  "titles": [
+    "IT Supplemental Staffing Open Enrollment - 2026 ITS-009440-400191 028",
+    "STC- IT TEMPORARY STAFF AUGMENTATION SVS",
+    "IT RECRUITMENT & CONTRACTED SERVICES",
+    "Mitacs IT Staff Augmentation Services",
+    "Information Technology (IT) Contingent Labour"
+  ]
+}

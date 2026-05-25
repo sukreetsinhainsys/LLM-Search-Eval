@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-20",
+  "environment": "UAT",
+  "user": "testing+86360@instantmarkets.com",
+  "company": "VTS",
+  "personaType": "Hardware Reseller",
+  "searchCategory": "Hardware & Equipment",
+  "personaDescription": "Computers, laptops, technology equipment — national scope",
+  "keyword": "computers",
+  "location": "",
+  "expectedPersonaContext": "Technology hardware reseller — equipment contracts",
+  "testNotes": "Distance filter + national scope test",
+  "priority": "P2",
+  "titles": [
+    "Computers: Desktop, Laptop, Tablet Devices, Servers, Deployment/Other Technical Services, Device Parts/Peripheral Equipment",
+    "Desktop, Laptop, Tablet Devices, Servers, Deployment/Other Technical Services,",
+    "Maintenance of Computers, Printers, Scanners, Servers, and Peripheral Devices on an Annual Contract",
+    "RP020-26 Provision of Maintenance of Computers, Printers, Scanners, Servers, and Peripheral Devices",
+    "Desktop Network and Server Administration and Support Services"
+  ]
+}

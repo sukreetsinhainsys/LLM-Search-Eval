@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-06",
+  "environment": "UAT",
+  "user": "testing+168589@instantmarkets.com",
+  "company": "Infinite Tek Inc.",
+  "personaType": "Staffing",
+  "searchCategory": "Staffing & HR",
+  "personaDescription": "IT staffing, recruitment staff augmentation — multi-keyword",
+  "keyword": "staffing",
+  "location": "",
+  "expectedPersonaContext": "IT staffing firm — multiple staffing keyword variants",
+  "testNotes": "Dedup meta variation challenge",
+  "priority": "P2",
+  "titles": [
+    "Staffing Services",
+    "As-Needed Temporary Staffing Services",
+    "Staffing & Human Resources",
+    "Temporary Staffing Services",
+    "Temporary Staffing and Recruitment Services"
+  ]
+}

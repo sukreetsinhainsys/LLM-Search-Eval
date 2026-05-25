@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-14",
+  "environment": "UAT",
+  "user": "testing+128675@instantmarkets.com",
+  "company": "ARxIUM",
+  "personaType": "Pharmacy Automation",
+  "searchCategory": "Healthcare & Medical",
+  "personaDescription": "Medication storage, pharmacy automation, acute care",
+  "keyword": "medication storage",
+  "location": "",
+  "expectedPersonaContext": "Pharmacy automation vendor — hospital/VA procurement",
+  "testNotes": "Very niche persona; RAG semantic advantage expected",
+  "priority": "P1",
+  "titles": [
+    "Notice of Intent to Award / Sole Source - Pyxis Automated Dispensing Systems for controlled drugs & medication services - Tsaile Health Center",
+    "6515--Yuma Omnicell XT Cabinet",
+    "HS-1146 - Equipment Maintenance and Repair (EMARS) - Automated Medication Dispensing Cabinets (RFR) - Closing: Continuou",
+    "SPS Sterirack Shelving Upgrade - Tray & Soft Goods Storage Area",
+    "Supply, Delivery, Configuration, and Installation of Smart Lockers for Peel Regional Paramedics Services Inventory Management"
+  ]
+}

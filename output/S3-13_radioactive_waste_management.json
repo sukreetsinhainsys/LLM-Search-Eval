@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-13",
+  "environment": "UAT",
+  "user": "testing+127511@instantmarkets.com",
+  "company": "Calista Communications",
+  "personaType": "Location+Niche",
+  "searchCategory": "Environmental",
+  "personaDescription": "Environmental consulting, GIS, FAA communications engineering",
+  "keyword": "radioactive waste management",
+  "location": "Tennessee, USA",
+  "expectedPersonaContext": "Highly specialized nuclear waste persona — TN location",
+  "testNotes": "Niche radioactive waste; different state test",
+  "priority": "P1",
+  "titles": [
+    "10/1/2025",
+    "B-2319KM Solid Waste Services",
+    "COMMERCIAL GARBAGE PICK UP, RECYCLING & DISPOSAL",
+    "2986 County Road 91 (Hustlin Rubber) Remediation Project",
+    "G12-604099/40YD Dumpster/Gunter Annex"
+  ]
+}

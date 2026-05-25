@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-09",
+  "environment": "UAT",
+  "user": "testing+169051@instantmarkets.com",
+  "company": "Costa Flour Creations",
+  "personaType": "Blockchain OR / Food + Events",
+  "searchCategory": "Food & Hospitality",
+  "personaDescription": "Baking OR cakes OR cupcakes OR custom event desserts",
+  "keyword": "baking or cakes or cupcakes or cookies or pastries or custom orders or event catering",
+  "location": "",
+  "expectedPersonaContext": "Formula compound query from real user behavior",
+  "testNotes": "Behavioral query — long-tail OR chain",
+  "priority": "P1",
+  "titles": [
+    "Frozen Cake Donuts for CDC Warehouse",
+    "50100-269137 – RISO - Fresh Bread – CSC",
+    "Produits de boulangerie frais",
+    "Food and Catering Services",
+    "Frozen Cake Donuts for CDC Warehouse"
+  ]
+}

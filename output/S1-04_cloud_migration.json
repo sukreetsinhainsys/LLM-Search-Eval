@@ -1,0 +1,21 @@
+{
+  "testCase": "S1-04",
+  "environment": "UAT",
+  "user": "testing+1181@instantmarkets.com",
+  "company": "New Visitor",
+  "personaType": "No Persona",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "Zero history — brand new IDENTIFIED user",
+  "keyword": "cloud migration",
+  "location": null,
+  "expectedPersonaContext": "None — no persona injection from cold start",
+  "testNotes": "CRITICAL: No persona injection allowed cold start",
+  "priority": "P1",
+  "titles": [
+    "JWCC Draft Performance Work Statement (PWS)",
+    "EMA - Sole Source - WebEOC Software Maintenance and Migration to Cloud",
+    "Enterprise Education Cloud Implementation",
+    "SAAS MIGRATION IMPLEMENTATION OF DHSEMS CURRENT WEBEOC DATABASE (DB) TO JUVARE'S HOSTED ENVIRONMENT",
+    "NRFP 13052026-FV AVD CSP Subscription Migration and Managed Services"
+  ]
+}

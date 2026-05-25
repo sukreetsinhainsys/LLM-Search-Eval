@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-11",
+  "environment": "UAT",
+  "user": "testing+131845@instantmarkets.com",
+  "company": "T&R Restore",
+  "personaType": "Habitat Restoration",
+  "searchCategory": "Environmental",
+  "personaDescription": "Weed abatement + habitat restoration — California focus",
+  "keyword": "weed abatement",
+  "location": "California, USA",
+  "expectedPersonaContext": "Environmental restoration firm — CA-specific bids",
+  "testNotes": "Primary keyword with location",
+  "priority": "P1",
+  "titles": [
+    "RFP for Vegetation Weed Abatement Services",
+    "26CS0010 - Weed Abatement Services",
+    "On-Call Weed Abatement Services for The Fire Department",
+    "IFPQ Certified SB/MB or DVBE only* Multi-Provider Weed Abatement Services in San Bernardino and Riverside Counties",
+    "CNG Station Maintenance and Repair"
+  ]
+}

@@ -1,0 +1,30 @@
+# Node
+node_modules/
+
+# Playwright
+playwright-report/
+test-results/
+screenshots/
+report/
+results/
+
+# Python
+venv/
+__pycache__/
+.pytest_cache/
+
+# Environment
+.env
+.env.*
+
+# Generated Files
+*.png
+*.xlsx
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

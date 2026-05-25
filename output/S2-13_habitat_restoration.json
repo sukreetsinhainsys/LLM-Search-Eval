@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-13",
+  "environment": "UAT",
+  "user": "testing+131845@instantmarkets.com",
+  "company": "T&R Restore",
+  "personaType": "Habitat Restoration",
+  "searchCategory": "Environmental",
+  "personaDescription": "Weed abatement + habitat restoration — California focus",
+  "keyword": "habitat restoration",
+  "location": "California, USA",
+  "expectedPersonaContext": "Broader env persona — multiple contract type filters",
+  "testNotes": "Multi-filter: bid type + location + keyword",
+  "priority": "P1",
+  "titles": [
+    "Master Services Agreement for Brisbane Shoreline Resilience Planning RFP",
+    "2025 Annual State Coastal Conservancy Request for Qualifications and Information",
+    "15757P-BRAND SPECIFIC-SETINA PARTITION,HARDSEAT, WINDOW PKG",
+    "YDN Consultant Services RFI",
+    "Insurance Recovery Services for the January 2025 Fire Events"
+  ]
+}

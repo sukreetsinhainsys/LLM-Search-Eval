@@ -1,0 +1,21 @@
+{
+  "testCase": "S4-08",
+  "environment": "UAT",
+  "user": "testing+126733@instantmarkets.com",
+  "company": "Federal Gov Advisors",
+  "personaType": "Gov Procurement",
+  "searchCategory": "Construction & Trades",
+  "personaDescription": "AI category monitoring with geographic filtering",
+  "keyword": "construction",
+  "location": "Florida",
+  "expectedPersonaContext": "Location-filtered within massive persona",
+  "testNotes": "Location specificity for high-volume persona",
+  "priority": "P2",
+  "titles": [
+    "CONSTRUCTION MANAGERS NEEDED",
+    "North Tanglewood Construction",
+    "BRIDGEWATER BOULEVARD CONSTRUCTION",
+    "CONS-CMARWWTP/2021 - PH!1 Construction",
+    "Eastside Sidewalks - Construction Services"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-03",
+  "environment": "UAT",
+  "user": "testing+43619@instantmarkets.com",
+  "company": "Kastech Software Solutions",
+  "personaType": "Niche ERP Brand",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "Oracle/SAP ERP, cloud, IT staffing",
+  "keyword": "peoplesoft",
+  "location": "",
+  "expectedPersonaContext": "PeopleSoft + Oracle HCM legacy platform",
+  "testNotes": "Niche production persona boosts HCM specialization",
+  "priority": "P1",
+  "titles": [
+    "ORACLE PEOPLESOFT CONSULTANT SERVICES",
+    "Oracle PeopleSoft Licensed Software and Software Support Services",
+    "The 26-1611 City of Calgary Enterprise Resource Planning (ERP) Transformation: Owner’s Consultant",
+    "ORACLE LICENSE & TECH SUPPORT 2026-2031 (PS FINANCIAL & HCM)",
+    "Enterprise Resource Planning ERP"
+  ]
+}

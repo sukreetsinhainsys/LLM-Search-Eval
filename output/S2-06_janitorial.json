@@ -1,0 +1,21 @@
+{
+  "testCase": "S2-06",
+  "environment": "UAT",
+  "user": "testing+168354@instantmarkets.com",
+  "company": "Hayne Industries",
+  "personaType": "Facility Services",
+  "searchCategory": "Facility & Janitorial",
+  "personaDescription": "Post-construction cleaning, janitorial, security systems",
+  "keyword": "janitorial",
+  "location": "",
+  "expectedPersonaContext": "Same user — post-construction context should color results",
+  "testNotes": "Keyword variant: does persona add construction context?",
+  "priority": "P1",
+  "titles": [
+    "Janitorial Services Jackson, MS",
+    "Janitorial Services for Tampa Service Center",
+    "CCAM Janitorial Services, Addendum 1",
+    "Orangeburg Maintenance Janitorial",
+    "Janitorial Services"
+  ]
+}

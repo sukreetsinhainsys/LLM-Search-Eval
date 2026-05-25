@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-09",
+  "environment": "UAT",
+  "user": "testing+160108@instantmarkets.com",
+  "company": "Himanshu A Trivedi CPA",
+  "personaType": "Finance + IT",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "CPA advisory cloud, AWS tools, cloud business — 0 alerts",
+  "keyword": "cloud services",
+  "location": "",
+  "expectedPersonaContext": "Alerts = no advanced signal? role searcher + rich implicit persona",
+  "testNotes": "No-signal user: does alert searching still work?",
+  "priority": "P1",
+  "titles": [
+    "Request For Proposal 2025-002 for LIMSR solution",
+    "Fully Cloud-Based Phone System",
+    "Cloud Based Community Portal Licensing",
+    "2026-1185 Enterprise Education Cloud Implementation",
+    "IFB 41-501598 -- BeyondTrust Bomgar Remote Cloud Support"
+  ]
+}

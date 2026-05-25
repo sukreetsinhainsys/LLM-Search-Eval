@@ -1,0 +1,21 @@
+{
+  "testCase": "S4-07",
+  "environment": "UAT",
+  "user": "testing+126733@instantmarkets.com",
+  "company": "Federal Gov Advisors",
+  "personaType": "Simple — Dualized Persona",
+  "searchCategory": "IT & Technology",
+  "personaDescription": "Janitorial procurement alerting — 11k+ searches",
+  "keyword": "cloud migration",
+  "location": "",
+  "expectedPersonaContext": "Same user — cloud within all-category persona",
+  "testNotes": "Does RAG apply persona or generic rank for low-volume user?",
+  "priority": "P1",
+  "titles": [
+    "2026-1185 Enterprise Education Cloud Implementation",
+    "NRFP 13052026-FV AVD CSP Subscription Migration and Managed Services",
+    "Managed Cloud Solution",
+    "CDPH SaPHIRE M&O - IT Services",
+    "Enterprise Education Cloud Implementation"
+  ]
+}

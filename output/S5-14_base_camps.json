@@ -1,0 +1,21 @@
+{
+  "testCase": "S5-14",
+  "environment": "UAT",
+  "user": "testing+86465@instantmarkets.com",
+  "company": "[User 86465]",
+  "personaType": "Military Contractor",
+  "searchCategory": "Construction & Trades",
+  "personaDescription": "Base camps, food services, LOGCAP WEXMAC — 21 alerts",
+  "keyword": "base camps",
+  "location": "",
+  "expectedPersonaContext": "Military contractor — base camps high-alert DoD user",
+  "testNotes": "Alert-backed query; RAG leverages 21yr alert history",
+  "priority": "P1",
+  "titles": [
+    "Faro Mine Remediation Project – 034S25 - Tse Zul Camp Operations",
+    "Bulk Tray Drop off Camp Smith 30MAY-12JUN",
+    "7BDE JCLC CAMP MANATOC",
+    "Apiay Base Operations Support Services",
+    "Deployable Critical Equipment Bunkhouse Vehicle Repair Services, Central Arkansas Veterans Health Care System, 4300 West Seventh Street, Little Rock, AR 72205-5..."
+  ]
+}

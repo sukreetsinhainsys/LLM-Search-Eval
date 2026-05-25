@@ -1,0 +1,17 @@
+{
+  "testCase": "S3-12",
+  "environment": "UAT",
+  "user": "testing+127511@instantmarkets.com",
+  "company": "Calista Communications",
+  "personaType": "Env + Comm",
+  "searchCategory": "Environmental",
+  "personaDescription": "Environmental consulting, GIS, FAA communications engineering",
+  "keyword": "environmental consulting services",
+  "location": "Georgia, USA",
+  "expectedPersonaContext": "Environmental consulting arm — Georgia based",
+  "testNotes": "Location + niche environmental persona",
+  "priority": "P1",
+  "titles": [
+    "NO_RESULTS_FOUND"
+  ]
+}

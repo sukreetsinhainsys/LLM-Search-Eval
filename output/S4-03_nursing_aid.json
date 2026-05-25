@@ -1,0 +1,21 @@
+{
+  "testCase": "S4-03",
+  "environment": "UAT",
+  "user": "testing+160108@instantmarkets.com",
+  "company": "Himanshu A TriVedi CPA",
+  "personaType": "Finance + IT + Healthcare",
+  "searchCategory": "Healthcare & Medical",
+  "personaDescription": "CPA advisory, staffing, healthcare, cloud software, AWS",
+  "keyword": "nursing aid",
+  "location": "",
+  "expectedPersonaContext": "CPA/healthcare healthcare staffing + IT advisor",
+  "testNotes": "Cross-domain finance persona searching healthcare staffing",
+  "priority": "P1",
+  "titles": [
+    "PCAS AND CNAS FOR CHILDREN IN DSS CARE",
+    "Outpatient Nursing Assistant Service - Jicarilla Service Unit",
+    "Outpatient Nursing Assistant Service - Jicarilla Service Unit, ISBEE Set-aside",
+    "Outpatient Nursing Assistant Service – Jicarilla Service Unit, ISBEE Set-aside",
+    "Per Diem Nursing ITQ"
+  ]
+}

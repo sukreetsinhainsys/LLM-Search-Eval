@@ -1,0 +1,6 @@
+openai
+python-dotenv
+pandas
+numpy
+scikit-learn
+openpyxl

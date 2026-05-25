@@ -1,0 +1,21 @@
+{
+  "testCase": "S1-14",
+  "environment": "UAT",
+  "user": "testing+1191@instantmarkets.com",
+  "company": "New Visitor",
+  "personaType": "No Persona",
+  "searchCategory": "Food & Hospitality",
+  "personaDescription": "Zero history — ambiguous food query",
+  "keyword": "food services",
+  "location": null,
+  "expectedPersonaContext": "None — fallback to keyword ranking",
+  "testNotes": "Ambiguous catering vs military food supply",
+  "priority": "P2",
+  "titles": [
+    "Food Services",
+    "Food Services",
+    "Cafeteria",
+    "Food and Catering Services",
+    "Food Services FBI Headquarters"
+  ]
+}

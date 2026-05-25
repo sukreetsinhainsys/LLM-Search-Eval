@@ -1,0 +1,20 @@
+{
+  "testCase": "S2-07",
+  "environment": "UAT",
+  "user": "testing+168463@instantmarkets.com",
+  "company": "Unified BizPro",
+  "personaType": "Dual Services",
+  "searchCategory": "Facility & Janitorial",
+  "personaDescription": "Cleaning services (Oklahoma) + custom programming (Virginia)",
+  "keyword": "cleaning services",
+  "location": "Oklahoma, USA",
+  "expectedPersonaContext": "State-filtered cleaning — Oklahoma market",
+  "testNotes": "Dual-service; location disambiguates persona",
+  "priority": "P2",
+  "titles": [
+    "Window Cleaning, Washing and Related Services",
+    "Gun Range Cleaning Services",
+    "Escalator and Moving Sidewalk Cleaning Services",
+    "Water Storage Tank Inspection, Cleaning, and Exterior Maintenance Services"
+  ]
+}

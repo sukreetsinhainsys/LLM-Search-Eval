@@ -1,0 +1,21 @@
+{
+  "testCase": "S3-20",
+  "environment": "UAT",
+  "user": "testing+146543@instantmarkets.com",
+  "company": "CF Equipment",
+  "personaType": "Niche Electronics",
+  "searchCategory": "Hardware & Equipment",
+  "personaDescription": "CFC hand copier equipment reseller",
+  "keyword": "cf sanitizer",
+  "location": "",
+  "expectedPersonaContext": "Formula + niche distribution device company",
+  "testNotes": "Niche vendor + RAG understanding of CFC Company/Fax",
+  "priority": "P1",
+  "titles": [
+    "Cleaning Supplies, Equipment and Custodial Goods",
+    "Janitorial Products and Supplies",
+    "Janitorial Products and Supplies",
+    "Bid #27-01E: Chemicals and Cleaning",
+    "Janitorial Supplies"
+  ]
+}
