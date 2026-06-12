@@ -6,7 +6,7 @@ exports.LoginPage = class LoginPage {
 
         this.page = page;
 
-        this.homeLoginButton = page.locator('a.im-btn.btn-outline-red.py-\\[6px\\].px-10:visible');
+        this.homeLoginButton = page.getByRole('link', { name: 'Log In' }).first();
 
         this.usernameInput = page.locator("input[placeholder='Example@email.com']");
 

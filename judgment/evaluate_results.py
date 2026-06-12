@@ -49,7 +49,7 @@ RELEVANCE_RULES = """
 RELEVANCE SCALE (0–3)
 
 0 = Not Relevant
-Result completely unrelated to query and persona
+Result completely unrelated to query
 
 1 = Marginally Relevant
 Loosely related; user would not act on this result
@@ -61,25 +61,6 @@ Clearly related to query; matches user intent
 Excellent match; user would save or click through
 """
 
-PERSONA_RULES = """
-PERSONA MATCH SCALE (1–5)
-
-1 = No personalization
-Generic result ignoring all user context
-
-2 = Weak
-Slight persona awareness; mostly keyword match only
-
-3 = Moderate
-Persona acknowledged but not optimized
-
-4 = Good
-Result clearly tuned to user's business domain
-
-5 = Excellent
-Result feels hand-picked for this user's specific context
-"""
-
 # =========================================
 # GPT EVALUATION
 # =========================================
@@ -87,8 +68,6 @@ Result feels hand-picked for this user's specific context
 def evaluate_result(
 
     query,
-    persona,
-    expected_persona_context,
     location,
     es_titles,
     rag_title
@@ -105,18 +84,6 @@ QUERY
 ================================
 
 {query}
-
-================================
-PERSONA
-================================
-
-{persona}
-
-================================
-EXPECTED PERSONA CONTEXT
-================================
-
-{expected_persona_context}
 
 ================================
 LOCATION
@@ -141,7 +108,7 @@ RELEVANCE SCALE (0–3)
 ================================
 
 0 = Not Relevant
-Result completely unrelated to query and persona
+Result completely unrelated to query
 
 1 = Marginally Relevant
 Loosely related; user would not act on this result
@@ -153,32 +120,11 @@ Clearly related to query; matches user intent
 Excellent match; user would save or click through
 
 ================================
-PERSONA MATCH SCALE (1–5)
-================================
-
-1 = No personalization
-Generic result ignoring all user context
-
-2 = Weak
-Slight persona awareness; mostly keyword match only
-
-3 = Moderate
-Persona acknowledged but not optimized
-
-4 = Good
-Result clearly tuned to user's business domain
-
-5 = Excellent
-Result feels hand-picked for this user's specific context
-
-================================
 RETURN STRICT JSON ONLY
 ================================
 
 {{
     "relevance_score": 0,
-    "persona_match_score": 1,
-    "baseline_alignment": "LOW",
     "observation": "Short explanation"
 }}
 """
@@ -210,8 +156,6 @@ RETURN STRICT JSON ONLY
 
     return {
         "relevance_score": 0,
-        "persona_match_score": 1,
-        "baseline_alignment": "LOW",
         "observation": "GPT evaluation failed"
     }
 
@@ -291,13 +235,53 @@ segment_scores = {
     "S5": []
 }
 
+ # =========================================
+# LOAD ES BASELINE FILE
 # =========================================
-# PROCESS FILES
+
+ES_BASELINE_FILE = os.path.join(
+    OUTPUT_FOLDER,
+    "updated_users.json"
+)
+
+with open(
+    ES_BASELINE_FILE,
+    "r",
+    encoding="utf-8"
+) as f:
+
+    es_master_data = json.load(f)
+
+# =========================================
+# CREATE LOOKUP MAP
+# =========================================
+
+es_lookup = {}
+
+for env_data in es_master_data.values():
+
+    for segment_data in env_data.values():
+
+        for item in segment_data:
+
+            tc_id = item.get("testCase")
+
+            es_titles = item.get(
+                "esTitles",
+                []
+            )
+
+            es_lookup[tc_id] = es_titles
+# =========================================
+# PROCESS RAG JSON FILES
 # =========================================
 
 for file_name in os.listdir(OUTPUT_FOLDER):
 
     if not file_name.endswith(".json"):
+        continue
+
+    if file_name == "updated_users.json":
         continue
 
     file_path = os.path.join(
@@ -313,21 +297,17 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
         data = json.load(f)
 
-    print(f"\n================================")
-    print(f"PROCESSING: {file_name}")
-    print("================================")
-
     query = data["keyword"]
 
-    persona = data.get(
-        "personaDescription",
-        "No Persona"
-    )
+    # persona = data.get(
+    #     "personaDescription",
+    #     "No Persona"
+    # )
 
-    expected_persona_context = data.get(
-        "expectedPersonaContext",
-        "None"
-    )
+    # expected_persona_context = data.get(
+    #     "expectedPersonaContext",
+    #     "None"
+    # )
 
     location = data.get(
         "location",
@@ -340,25 +320,24 @@ for file_name in os.listdir(OUTPUT_FOLDER):
         test_case
     )
 
-    ##priority = data["priority"]
-
-   ## search_category = data[
-     ##   "searchCategory"
-    ##]
-
-    ##persona_type = data[
-     ##   "personaType"
-    ##]
-
-    rag_titles = data["titles"]
-
-    es_titles = data.get(
-        "esTitles",
+    rag_titles = data.get(
+        "titles",
         []
     )
 
+    # =====================================
+    # GET ES TITLES FROM LOOKUP
+    # =====================================
+
+    es_titles = es_lookup.get(
+        test_case,
+        []
+    )
+
+    print(f"\nProcessing: {test_case}")
+
     # =========================================
-    # NO RESULTS
+    # HANDLE NO RESULTS
     # =========================================
 
     if rag_titles == ["NO_RESULTS_FOUND"]:
@@ -394,8 +373,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
             "RAG NDCG@5": 0,
 
-            "RAG Persona Match 1-5": 0,
-
             "MRR": 0,
 
             "GO / NO-GO": "NO RESULTS",
@@ -406,17 +383,64 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
         continue
 
-    relevance_scores = []
-
-    persona_scores = []
-
-    observations = []
-
     # =========================================
-    # EVALUATE TOP 5
+    # EMPTY TITLE HANDLING
     # =========================================
 
     top_5 = rag_titles[:5]
+
+    if not top_5:
+
+        print(f"NO TITLES FOUND: {test_case}")
+
+        all_results.append({
+
+            "TC ID": test_case,
+
+            "Segment": segment,
+
+            "Query": query,
+
+            f"{ENVIRONMENT} RAG — Result 1":
+                "NO_RESULTS_FOUND",
+
+            "Score 1": "",
+
+            f"{ENVIRONMENT} RAG — Result 2": "",
+
+            "Score 2": "",
+
+            f"{ENVIRONMENT} RAG — Result 3": "",
+
+            "Score 3": "",
+
+            f"{ENVIRONMENT} RAG — Result 4": "",
+
+            "Score 4": "",
+
+            f"{ENVIRONMENT} RAG — Result 5": "",
+
+            "Score 5": "",
+
+            "RAG NDCG@5": 0,
+
+            "MRR": 0,
+
+            "GO / NO-GO": "NO RESULTS",
+
+            "Observations":
+                "No RAG titles available"
+        })
+
+        continue
+
+    # =========================================
+    # GPT EVALUATION
+    # =========================================
+
+    relevance_scores = []
+
+    observations = []
 
     for rank, title in enumerate(
         top_5,
@@ -431,12 +455,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
             query=query,
 
-            persona=persona,
-
-            expected_persona_context=(
-                expected_persona_context
-            ),
-
             location=location,
 
             es_titles=es_titles,
@@ -448,9 +466,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
             "relevance_score"
         ]
 
-        persona_score = evaluation[
-            "persona_match_score"
-        ]
 
         observation = evaluation[
             "observation"
@@ -460,9 +475,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
             relevance_score
         )
 
-        persona_scores.append(
-            persona_score
-        )
 
         observations.append(
             observation
@@ -479,16 +491,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
     mrr = calculate_mrr(
         relevance_scores
     )
-
-    persona_avg = round(
-        sum(persona_scores) /
-        len(persona_scores),
-        2
-    )
-
-    # =========================================
-    # SEGMENT TRACKING
-    # =========================================
 
     segment_key = test_case[:2]
 
@@ -515,7 +517,7 @@ for file_name in os.listdir(OUTPUT_FOLDER):
         go_no_go = "REVIEW"
 
     # =========================================
-    # FINAL RECORD
+    # FINAL ROW
     # =========================================
 
     row = {
@@ -526,10 +528,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
         "Query": query
     }
-
-    # =========================================
-    # RESULTS + SCORES
-    # =========================================
 
     for i in range(5):
 
@@ -557,10 +555,6 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 
     row["RAG NDCG@5"] = ndcg
 
-    row["RAG Persona Match 1-5"] = (
-        persona_avg
-    )
-
     row["MRR"] = mrr
 
     row["GO / NO-GO"] = go_no_go
@@ -574,63 +568,32 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 # =========================================
 # DATAFRAME
 # =========================================
-
-report_df = pd.DataFrame(
-    all_results
-)
+report_df = pd.DataFrame(all_results)
 
 # =========================================
 # OVERALL METRICS
 # =========================================
+
 valid_df = report_df[
     report_df["GO / NO-GO"] != "NO RESULTS"
 ]
 
-overall_ndcg = round(
+overall_ndcg = round(valid_df["RAG NDCG@5"].mean(), 4)
 
-    valid_df["RAG NDCG@5"].mean(),
-
-    4
-)
-
-overall_mrr = round(
-
-    valid_df["MRR"].mean(),
-
-    4
-)
-
-overall_persona = round(
-
-    valid_df[
-        "RAG Persona Match 1-5"
-    ].mean(),
-
-    4
-)
+overall_mrr = round(valid_df["MRR"].mean(), 4)
 
 # =========================================
 # P1 METRICS
 # =========================================
-
-p1_df = report_df[
-    report_df["TC ID"].str.contains(
-        "P1",
-        na=False
-    )
-]
-
-# =========================================
-# P1 NDCG
-# =========================================
-
-p1_ndcg = 0
 
 p1_scores = []
 
 for file_name in os.listdir(OUTPUT_FOLDER):
 
     if not file_name.endswith(".json"):
+        continue
+
+    if file_name == "updated_users.json":
         continue
 
     file_path = os.path.join(
@@ -670,16 +633,14 @@ for file_name in os.listdir(OUTPUT_FOLDER):
 if len(p1_scores) > 0:
 
     p1_ndcg = round(
-
         sum(p1_scores) /
         len(p1_scores),
-
         4
     )
 
-for index, row in report_df.iterrows():
+else:
 
-    tc = row["TC ID"]
+    p1_ndcg = 0
 
     # fetch original json again impossible here
     # using GO/NO-GO table instead
@@ -780,29 +741,6 @@ summary_rows = [
             )
     },
 
-    {
-    "Metric":
-        "Persona Match Average (all)",
-
-    "Prod Elastic": "",
-
-    f"{ENVIRONMENT} Elastic": "",
-
-    f"{ENVIRONMENT} RAG": overall_persona,
-
-    "AProcure Elastic": "",
-
-    "AProcure AI": "",
-
-    "Threshold": "≥ 3.5",
-
-    "Status / Notes":
-        (
-            "PASS"
-            if overall_persona >= 3.5
-            else "REVIEW"
-        )
-},
 {
     "Metric":
         "P1-Priority NDCG@5",
@@ -969,9 +907,7 @@ summary_rows = [
 },
 ]
 
-summary_df = pd.DataFrame(
-    summary_rows
-)
+summary_df = pd.DataFrame(summary_rows)
 
 # =========================================
 # WRITE EXCEL
@@ -1228,10 +1164,6 @@ with pd.ExcelWriter(
             f"N{row}"
         ]
 
-        persona_cell = scoring_sheet[
-            f"O{row}"
-        ]
-
         status_cell = scoring_sheet[
             f"P{row}"
         ]
@@ -1261,30 +1193,6 @@ with pd.ExcelWriter(
         except:
             pass
 
-        # =====================================
-        # PERSONA COLOR
-        # =====================================
-
-        try:
-
-            value = float(
-                persona_cell.value
-            )
-
-            if value >= 3.5:
-
-                persona_cell.fill = GREEN
-
-            elif value >= 2.5:
-
-                persona_cell.fill = YELLOW
-
-            else:
-
-                persona_cell.fill = RED
-
-        except:
-            pass
 
         # =====================================
         # GO / NO-GO COLOR

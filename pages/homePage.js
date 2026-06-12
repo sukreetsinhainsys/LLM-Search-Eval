@@ -4,11 +4,11 @@ exports.HomePage = class HomePage {
 
         this.page = page;
 
-        this.homeSearchBox = page.getByPlaceholder('Ex: Construction, network equipment').first();
+        this.homeSearchBox = page.getByRole('main', { name: 'Market Discovery Search' }).locator('#keyword');
 
-        this.locationFilter = page.getByRole('textbox', { name: 'city, state or zip/postal code' });
+        this.locationFilter = page.locator("//input[@id='locationField']");
 
-        this.homeSearchButton = page.locator('button.rounded-xl.btn-red.default-search-row');
+        this.homeSearchButton = page.getByRole('button', { name: 'AI Search Search' });
 
         this.searchResultTitles = page.locator("a[title] h2");
 
@@ -32,6 +32,8 @@ exports.HomePage = class HomePage {
         testCase = "UNKNOWN"
 
     ) {
+        console.log("Current URL:", this.page.url());
+        await this.page.screenshot({ path: "debug.png", fullPage: true });
 
         await this.homeSearchBox.waitFor({
             state: "visible"
