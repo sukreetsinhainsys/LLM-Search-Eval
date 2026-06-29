@@ -28,3 +28,13 @@ Thumbs.db
 
 # VS Code
 .vscode/
+
+output/
+test-results/
+playwright-report/
+screenshots/
+results/
+
+.env.uat
+.env.prod
+.env
