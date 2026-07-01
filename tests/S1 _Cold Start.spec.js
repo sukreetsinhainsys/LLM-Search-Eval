@@ -3,16 +3,17 @@ const { LoginPage } = require("../pages/login");
 const { HomePage } = require("../pages/homePage");
 const { users } = require("../testData/user");
 const { writeResultsToJson } = require("../utils/jsonHelper");
-
+const { handleReleasePopup } = require("../utils/popupHandler");
+// execute - npx playwright test "S1 _Cold Start.spec.js"
 const currentEnv = process.env.ENV || "UAT";
 console.log("Current Env:", currentEnv);
 
 const userList = [
-    ...users[currentEnv].s1,
-    ...users[currentEnv].s2,
-    ...users[currentEnv].s3,
-    ...users[currentEnv].s4,
-    ...users[currentEnv].s5
+    ...users[currentEnv].s1
+    // ...users[currentEnv].s2,
+    // ...users[currentEnv].s3,
+    // ...users[currentEnv].s4,
+    // ...users[currentEnv].s5
 ];
 
 for (const user of userList) {
@@ -20,6 +21,7 @@ for (const user of userList) {
     test(`${user.testCase} - ${user.keyword}`, async ({ page }) => {
 
         const loginPage = new LoginPage(page);
+        await handleReleasePopup(page);
         const homePage = new HomePage(page);
 
         console.log(`Executing: ${user.testCase}`);

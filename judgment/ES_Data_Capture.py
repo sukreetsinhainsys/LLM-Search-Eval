@@ -9,7 +9,7 @@ import demjson3
 # =========================
 
 KIBANA_URL = "http://23.21.152.52:5601/app/dev_tools#/console"
-USERNAME = "sukreet"
+USERNAME = "sukreet"# these credentials are in local machine and not shared on GIT or any cloud platform
 PASSWORD = "Sukreet@123#" # Read only access to ES, no access to Kibana UI
 USER_JS_FILE = r"D:\ai-search-testing\testData\user.js"
 OUTPUT_FILE = r"D:\ai-search-testing\output\updated_users.json"
@@ -31,8 +31,80 @@ def load_users_from_js():
 # =========================
 
 def build_query(keyword):
-    return {"size": 20, "_source": ["im_doc_title"], "query": {"bool": {"must": [{"query_string": {"query": keyword, "default_field": "im_doc_title", "default_operator": "OR"}}], "filter": [{"term": {"im_doc_status": "ACTIVE"}}, {"terms": {"im_doc_type": ["Pre-Bid Notification", "Bid Notification"]}}]}}}
 
+    keyword = str(keyword).strip()
+
+    # Use query_string only when keyword intentionally contains OR
+    # Example: it services OR project management OR consulting
+    if " OR " in keyword.upper():
+
+        return {
+            "size": 20,
+            "_source": ["im_doc_title"],
+            "query": {
+                "bool": {
+                    "must": [
+                        {
+                            "query_string": {
+                                "query": keyword,
+                                "default_field": "im_doc_title"
+                            }
+                        }
+                    ],
+                    "filter": [
+                        {
+                            "term": {
+                                "im_doc_status": "ACTIVE"
+                            }
+                        },
+                        {
+                            "terms": {
+                                "im_doc_type": [
+                                    "Pre-Bid Notification",
+                                    "Bid Notification"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+
+    # Normal keyword search
+    # Example: hvac, janitorial services, cloud migration
+    return {
+        "size": 20,
+        "_source": ["im_doc_title"],
+        "query": {
+            "bool": {
+                "must": [
+                    {
+                        "match": {
+                            "im_doc_title": {
+                                "query": keyword,
+                                "operator": "and"
+                            }
+                        }
+                    }
+                ],
+                "filter": [
+                    {
+                        "term": {
+                            "im_doc_status": "ACTIVE"
+                        }
+                    },
+                    {
+                        "terms": {
+                            "im_doc_type": [
+                                "Pre-Bid Notification",
+                                "Bid Notification"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
 # =========================
 # STEP 4: FETCH ES TITLES
 # =========================

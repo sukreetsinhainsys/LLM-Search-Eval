@@ -4,6 +4,8 @@ exports.HomePage = class HomePage {
 
         this.page = page;
 
+        this.exploreNewExp = page.locator('#imr-cta').click();
+
         this.homeSearchBox = page.getByRole('main', { name: 'Market Discovery Search' }).locator('#keyword');
 
         this.locationFilter = page.locator("//input[@id='locationField']");
@@ -229,4 +231,5 @@ exports.HomePage = class HomePage {
             descriptions
         };
     }
+    
 }
